@@ -2,1228 +2,970 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MouseFit - Find Your Perfect Mouse</title>
-
-  <style>
-    :root {
-      --bg: #080b09;
-      --surface: #111713;
-      --surface2: #17231a;
-      --green: #7cff6b;
-      --green-dark: #38c94c;
-      --white: #f2f5f1;
-      --muted: #929d93;
-      --border: rgba(124,255,107,.2);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 85px;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--white);
-      font-family: Arial, "Malgun Gothic", sans-serif;
-      line-height: 1.6;
-    }
-
-    /* HEADER */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 18px 7%;
-      background: rgba(8,11,9,.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .logo {
-      color: white;
-      font-size: 25px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      text-decoration: none;
-    }
-
-    .logo span {
-      color: var(--green);
-    }
-
-    nav a {
-      margin-left: 20px;
-      color: #c1c9c1;
-      text-decoration: none;
-      transition: .25s;
-    }
-
-    nav a:hover {
-      color: var(--green);
-    }
-
-    /* HERO */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      text-align: center;
-      padding: 115px 20px;
-      background:
-        radial-gradient(ellipse at 50% 75%, rgba(72,255,91,.15), transparent 55%),
-        linear-gradient(145deg, #111a12, #080b09 75%);
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero h1 {
-      margin: 15px 0;
-      color: white;
-      font-size: clamp(36px, 5vw, 62px);
-      line-height: 1.2;
-      letter-spacing: -2px;
-    }
-
-    .hero p {
-      color: var(--muted);
-    }
-
-    .hero .eyebrow {
-      color: var(--green);
-      letter-spacing: 4px;
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    /* SHOOTING STARS */
-    .shooting-stars {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .shooting-stars span {
-      position: absolute;
-      top: -100px;
-      width: 2px;
-      height: 100px;
-      background: linear-gradient(
-        to bottom,
-        transparent,
-        var(--green),
-        white
-      );
-      opacity: 0;
-      transform: rotate(45deg);
-      animation: shootingStar 4s linear infinite;
-    }
-
-    .shooting-stars span:nth-child(1) {
-      left: 10%;
-      animation-delay: 0s;
-    }
-
-    .shooting-stars span:nth-child(2) {
-      left: 35%;
-      animation-delay: 1.5s;
-    }
-
-    .shooting-stars span:nth-child(3) {
-      left: 65%;
-      animation-delay: 2.5s;
-    }
-
-    .shooting-stars span:nth-child(4) {
-      left: 85%;
-      animation-delay: .8s;
-    }
-
-    @keyframes shootingStar {
-      0% {
-        transform: translate(0,0) rotate(45deg);
-        opacity: 0;
-      }
-      10% {
-        opacity: .9;
-      }
-      65% {
-        opacity: .7;
-      }
-      100% {
-        transform: translate(350px,350px) rotate(45deg);
-        opacity: 0;
-      }
-    }
-
-    /* BUTTONS */
-    .button {
-      position: relative;
-      display: inline-block;
-      overflow: hidden;
-      padding: 15px 25px;
-      border: 1px solid var(--green);
-      border-radius: 8px;
-      background: var(--green);
-      color: #071008;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: .3s ease;
-    }
-
-    .button:hover {
-      background: #a1ff92;
-      transform: translateY(-3px);
-      box-shadow: 0 0 25px rgba(124,255,107,.35);
-    }
-
-    .button:active {
-      transform: scale(.97);
-    }
-
-    .hero .button {
-      margin-top: 20px;
-    }
-
-    /* COMMON */
-    .container {
-      max-width: 1000px;
-      width: 90%;
-      margin: auto;
-    }
-
-    section {
-      padding: 65px 0;
-    }
-
-    section h2 {
-      color: white;
-      font-size: 28px;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    /* RECOMMEND SECTION */
-    #recommend {
-      display: none;
-      position: relative;
-    }
-
-    #recommend.show {
-      display: block;
-      animation: formAppear .8s ease both;
-    }
-
-    @keyframes formAppear {
-      from {
-        opacity: 0;
-        transform: translateY(35px) scale(.97);
-        filter: blur(5px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
-      }
-    }
-
-    #recommend .panel {
-      position: relative;
-      overflow: hidden;
-      padding: 35px;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      background: linear-gradient(135deg, #142019, #0c120e);
-      box-shadow: 0 0 35px rgba(124,255,107,.06);
-      isolation: isolate;
-    }
-
-    /* FLOATING SHAPES */
-    .floating-shapes {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .shape {
-      position: absolute;
-      display: block;
-      border: 1px solid var(--green);
-      opacity: .18;
-      box-shadow: 0 0 18px rgba(124,255,107,.25);
-    }
-
-    .circle {
-      width: 65px;
-      height: 65px;
-      top: 10%;
-      right: 8%;
-      border-radius: 50%;
-      animation: floatCircle 8s ease-in-out infinite;
-    }
-
-    .circle.small {
-      width: 25px;
-      height: 25px;
-      top: 75%;
-      left: 8%;
-      animation: floatSmall 6s ease-in-out infinite;
-    }
-
-    .square {
-      width: 45px;
-      height: 45px;
-      top: 55%;
-      right: 12%;
-      animation: rotateSquare 10s linear infinite;
-    }
-
-    .triangle {
-      width: 0;
-      height: 0;
-      top: 25%;
-      left: 7%;
-      border-left: 25px solid transparent;
-      border-right: 25px solid transparent;
-      border-bottom: 45px solid rgba(124,255,107,.18);
-      border-top: 0;
-      box-shadow: none;
-      animation: floatTriangle 7s ease-in-out infinite;
-    }
-
-    .diamond {
-      width: 35px;
-      height: 35px;
-      top: 82%;
-      right: 35%;
-      animation: rotateDiamond 9s linear infinite;
-    }
-
-    @keyframes floatCircle {
-      0%, 100% {
-        transform: translate(0,0);
-      }
-      50% {
-        transform: translate(-20px,30px);
-      }
-    }
-
-    @keyframes floatSmall {
-      0%, 100% {
-        transform: translateY(0);
-      }
-      50% {
-        transform: translateY(-35px);
-      }
-    }
-
-    @keyframes rotateSquare {
-      0% {
-        transform: rotate(25deg) translateY(0);
-      }
-      50% {
-        transform: rotate(205deg) translateY(-25px);
-      }
-      100% {
-        transform: rotate(385deg) translateY(0);
-      }
-    }
-
-    @keyframes floatTriangle {
-      0%, 100% {
-        transform: translateY(0) rotate(0);
-      }
-      50% {
-        transform: translateY(25px) rotate(30deg);
-      }
-    }
-
-    @keyframes rotateDiamond {
-      from {
-        transform: rotate(45deg);
-      }
-      to {
-        transform: rotate(405deg);
-      }
-    }
-
-    /* FORM */
-    #recommendForm {
-      position: relative;
-      z-index: 1;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 25px;
-    }
-
-    .full {
-      grid-column: 1 / -1;
-    }
-
-    label, .label {
-      display: block;
-      margin-bottom: 8px;
-      color: #dce9dc;
-      font-weight: bold;
-    }
-
-    #recommend input:not([type="radio"]),
-    #recommend select {
-      width: 100%;
-      padding: 15px 17px;
-      margin-top: 8px;
-      border: 1px solid #344b38;
-      border-radius: 12px;
-      outline: none;
-      background: #101a13;
-      color: #eaffea;
-      font-size: 15px;
-      transition: all .3s ease;
-    }
-
-    #recommend input::placeholder {
-      color: #718575;
-    }
-
-    #recommend input:not([type="radio"]):hover,
-    #recommend select:hover {
-      border-color: var(--green);
-      background: #142219;
-    }
-
-    #recommend input:not([type="radio"]):focus,
-    #recommend select:focus {
-      border-color: var(--green);
-      background: #17251a;
-      box-shadow:
-        0 0 0 3px rgba(124,255,107,.12),
-        0 0 18px rgba(124,255,107,.15);
-      transform: translateY(-2px);
-    }
-
-    #recommend select option {
-      background: #101a13;
-      color: white;
-    }
-
-    /* GRIP OPTIONS */
-    .grip-toggle {
-      width: 100%;
-      margin-top: 8px;
-      background: #18251a;
-      color: var(--green);
-    }
-
-    .grip-toggle:hover {
-      background: rgba(124,255,107,.15);
-      color: var(--green);
-    }
-
-    .grips {
-      display: none;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 15px;
-    }
-
-    .grips.open {
-      display: grid;
-      animation: fadeUp .4s ease both;
-    }
-
-    .grips label {
-      padding: 16px 8px;
-      border: 1px solid #344438;
-      border-radius: 10px;
-      background: #101a13;
-      text-align: center;
-      cursor: pointer;
-      transition: .25s ease;
-    }
-
-    .grips label:hover {
-      border-color: var(--green);
-      transform: translateY(-3px);
-    }
-
-    .grips input {
-      width: auto;
-      margin-right: 5px;
-      accent-color: var(--green);
-    }
-
-    .grips label:has(input:checked) {
-      border-color: var(--green);
-      background: rgba(124,255,107,.12);
-      color: var(--green);
-      box-shadow: 0 0 15px rgba(124,255,107,.12);
-    }
-
-    .submit {
-      width: 100%;
-      margin-top: 25px;
-      padding: 17px;
-      font-size: 17px;
-    }
-
-    #error {
-      margin-top: 12px;
-      color: #ff7777;
-    }
-
-    /* RESULTS */
-    #results {
-      display: none;
-    }
-
-    .products {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .product {
-      padding: 20px;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      background: var(--surface);
-      transition: .3s ease;
-      animation: fadeUp .6s ease both;
-    }
-
-    .product:nth-child(2) {
-      animation-delay: .12s;
-    }
-
-    .product:nth-child(3) {
-      animation-delay: .24s;
-    }
-
-    .product:hover {
-      transform: translateY(-6px);
-      border-color: var(--green);
-      box-shadow: 0 10px 30px rgba(0,0,0,.3);
-    }
-
-    .mouse {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 180px;
-      overflow: hidden;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #0b100c;
-      font-size: 65px;
-    }
-
-    .mouse img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      transition: transform .4s;
-    }
-
-    .product:hover .mouse img {
-      transform: scale(1.08);
-    }
-
-    .tag {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 4px 10px;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      background: rgba(124,255,107,.12);
-      color: var(--green);
-      font-size: 12px;
-    }
-
-    .product h3 {
-      color: white;
-    }
-
-    .product p {
-      overflow-wrap: anywhere;
-    }
-
-    /* GUIDE */
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .guide {
-      padding: 22px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--surface);
-      transition: .3s ease;
-    }
-
-    .guide:hover {
-      transform: translateY(-6px);
-      border-color: var(--green);
-      box-shadow: 0 10px 30px rgba(0,0,0,.3);
-    }
-
-    .guide h3 {
-      color: var(--green);
-    }
-
-    /* ANIMATIONS */
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(25px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .fade-up {
-      animation: fadeUp .7s ease both;
-    }
-
-    /* FOOTER */
-    footer {
-      padding: 30px 7%;
-      border-top: 1px solid var(--border);
-      background: #050805;
-      color: #aab5aa;
-      font-size: 13px;
-    }
-
-    /* MOBILE */
-    @media(max-width: 700px) {
-      header {
-        padding: 15px 5%;
-      }
-
-      nav a {
-        margin-left: 9px;
-        font-size: 12px;
-      }
-
-      .hero {
-        padding: 85px 18px;
-      }
-
-      .grid,
-      .products,
-      .guide-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .full {
-        grid-column: auto;
-      }
-
-      #recommend .panel {
-        padding: 22px 17px;
-      }
-
-      .grips {
-        grid-template-columns: 1fr;
-      }
-
-      section {
-        padding: 45px 0;
-      }
-    }
-
-    @media(prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MouseFit - 나에게 맞는 마우스</title>
+
+<style>
+:root {
+  --bg: #080d0a;
+  --panel: #111a13;
+  --green: #9cff72;
+  --text: #f3f7f1;
+  --muted: #9aa99c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, "Malgun Gothic", sans-serif;
+  line-height: 1.6;
+}
+
+.wrap {
+  width: 90%;
+  max-width: 1160px;
+  margin: auto;
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(8,13,10,.95);
+  border-bottom: 1px solid #26382b;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--green);
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  color: #c1cdc2;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--green);
+}
+
+/* BUTTON */
+
+.btn {
+  display: inline-block;
+  padding: 14px 22px;
+  background: var(--green);
+  color: #081008;
+  border: 0;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .25s;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #b4ff91;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px #9cff7230;
+}
+
+/* HERO */
+
+.hero {
+  padding: 110px 20px 90px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 100%, #24452a, transparent 60%),
+    linear-gradient(145deg,#111d14,#080d0a);
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+h1 {
+  font-size: clamp(40px,7vw,76px);
+  line-height: 1.15;
+  letter-spacing: -3px;
+  margin: 20px 0;
+}
+
+h1 em {
+  color: var(--green);
+  font-style: normal;
+}
+
+.hero p {
+  color: var(--muted);
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.secondary {
+  background: #17241a;
+  color: white;
+  border: 1px solid #3a543d;
+}
+
+/* SECTION */
+
+section {
+  padding: 75px 0;
+}
+
+.kicker {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+h2 {
+  font-size: 34px;
+  margin: 10px 0;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* FORM */
+
+.finder {
+  background: linear-gradient(145deg,#142019,#0e1510);
+  border: 1px solid #38513b;
+  border-radius: 25px;
+  padding: 35px;
+  margin-top: 30px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 22px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+input[type=number],
+select {
+  width: 100%;
+  height: 52px;
+  border-radius: 12px;
+  border: 1px solid #344a38;
+  background: #0b120d;
+  color: white;
+  padding: 0 15px;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px #9cff7218;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* GRIP */
+
+.choice-row {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice label {
+  padding: 17px 8px;
+  text-align: center;
+  background: #0b120d;
+  border: 1px solid #344a38;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.choice label span {
+  display: block;
+  font-size: 25px;
+}
+
+.choice input:checked + label {
+  border-color: var(--green);
+  color: var(--green);
+  background: #9cff7212;
+}
+
+.form-bottom {
+  margin-top: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.form-bottom button {
+  min-width: 220px;
+}
+
+#error {
+  color: #ff9999;
+  font-size: 13px;
+}
+
+/* RESULTS */
+
+.results {
+  display: none;
+  padding-top: 50px;
+}
+
+.results.show {
+  display: block;
+  animation: appear .5s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-summary {
+  background: var(--panel);
+  border: 1px solid #304533;
+  border-radius: 12px;
+  padding: 16px;
+  color: #bdc9be;
+  font-size: 13px;
+  margin: 20px 0;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.product {
+  padding: 18px;
+  background: linear-gradient(160deg,#141e17,#0d140f);
+  border: 1px solid #26382b;
+  border-radius: 18px;
+  transition: .25s;
+}
+
+.product:hover {
+  transform: translateY(-6px);
+  border-color: var(--green);
+}
+
+.product.best {
+  border-color: var(--green);
+}
+
+.rank {
+  display: inline-block;
+  background: var(--green);
+  color: #081008;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.product-art {
+  height: 180px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse,#29452d,#101a13);
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+.mouse-icon {
+  font-size: 95px;
+}
+
+.product h3 {
+  font-size: 19px;
+}
+
+.product-desc,
+.reason {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 7px;
+  margin: 15px 0;
+}
+
+.spec {
+  text-align: center;
+  background: #0a110c;
+  padding: 9px 4px;
+  border-radius: 9px;
+}
+
+.spec b {
+  display: block;
+  font-size: 14px;
+}
+
+.spec span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.price {
+  color: var(--green);
+  font-size: 19px;
+  font-weight: bold;
+}
+
+/* GUIDE */
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+
+.guide {
+  background: var(--panel);
+  border: 1px solid #26382b;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.guide h3 {
+  color: var(--green);
+}
+
+.guide p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 35px 5%;
+  border-top: 1px solid #26382b;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+  nav {
+    gap: 10px;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
+  .form-grid,
+  .product-grid,
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full {
+    grid-column: auto;
+  }
+
+  .finder {
+    padding: 20px;
+  }
+
+  .choice-row {
+    gap: 6px;
+  }
+
+  .choice label {
+    font-size: 12px;
+  }
+
+  .form-bottom button {
+    width: 100%;
+  }
+}
+</style>
 </head>
 
 <body>
 
 <header>
   <a class="logo" href="#">Mouse<span>Fit</span></a>
+
   <nav>
-    <a href="#recommend" onclick="goToForm(); return false;">마우스 추천</a>
-    <a href="#guides">그립 가이드</a>
+    <a href="#finder">마우스 추천</a>
+    <a href="#guide">그립 가이드</a>
   </nav>
 </header>
 
 <main>
 
-  <!-- MAIN SCREEN -->
-  <div class="hero">
+<!-- MAIN -->
 
-    <div class="shooting-stars">
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
+<section class="hero">
+  <div class="eyebrow">FIND YOUR PERFECT MOUSE</div>
 
-    <div class="hero-content">
-      <p class="eyebrow">FIND YOUR PERFECT MOUSE</p>
+  <h1>
+    마우스는 감이 아니라<br>
+    <em>내 손에 맞게.</em>
+  </h1>
 
-      <h1>
-        내 손에 맞는 마우스,<br>
-        찾아보세요.
-      </h1>
+  <p>
+    손 크기와 그립 방식, 사용 목적과 예산을 입력하면<br>
+    나에게 어울리는 마우스를 비교해 드립니다.
+  </p>
 
-      <p>
-        손 크기와 그립 방식에 따라<br>
-        나에게 어울리는 마우스를 추천해 드립니다.
-      </p>
-
-      <button class="button" onclick="goToForm()">
-        추천 시작하기 →
-      </button>
-    </div>
+  <div class="hero-actions">
+    <a href="#finder" class="btn">맞춤 추천 시작하기 →</a>
+    <a href="#guide" class="btn secondary">그립 방식 알아보기</a>
   </div>
+</section>
 
-  <!-- RECOMMEND FORM -->
-  <section class="container" id="recommend">
+<!-- FINDER -->
 
-    <h2>FIND THE MOUSE</h2>
-    <p class="muted">나에게 맞는 마우스를 찾기 위해 정보를 입력하세요.</p>
+<section id="finder">
+<div class="wrap">
 
-    <div class="panel">
+  <div class="kicker">PERSONAL MOUSE FINDER</div>
+  <h2>나에게 맞는 마우스 찾기</h2>
+  <p class="sub">아래 정보를 입력하면 조건에 맞는 마우스를 추천합니다.</p>
 
-      <!-- FLOATING SHAPES -->
-      <div class="floating-shapes">
-        <span class="shape circle"></span>
-        <span class="shape square"></span>
-        <span class="shape triangle"></span>
-        <span class="shape circle small"></span>
-        <span class="shape diamond"></span>
+  <form class="finder" id="recommendForm">
+
+    <div class="form-grid">
+
+      <div>
+        <label for="handLength">손 길이 (cm)</label>
+        <input id="handLength" type="number"
+          min="10" max="25" step="0.1"
+          placeholder="예: 18" required>
+        <p class="hint">손목 주름부터 가운데 손가락 끝까지</p>
       </div>
 
-      <form id="recommendForm">
+      <div>
+        <label for="handWidth">손 너비 (cm)</label>
+        <input id="handWidth" type="number"
+          min="5" max="15" step="0.1"
+          placeholder="예: 9" required>
+        <p class="hint">엄지를 제외한 손바닥의 가장 넓은 부분</p>
+      </div>
 
-        <div class="grid">
+      <div class="full">
+        <label>그립 방식</label>
 
-          <div>
-            <label for="length">손 길이 (cm)</label>
-            <input
-              id="length"
-              type="number"
-              min="10"
-              max="25"
-              step="0.1"
-              placeholder="예: 18"
-              required
-            >
-            <p class="muted">
-              손목 주름부터 가운데 손가락 끝까지
-            </p>
+        <div class="choice-row">
+
+          <div class="choice">
+            <input type="radio" id="palm"
+              name="grip" value="palm" checked>
+            <label for="palm">
+              <span>✋</span>팜 그립
+            </label>
           </div>
 
-          <div>
-            <label for="width">손 너비 (cm)</label>
-            <input
-              id="width"
-              type="number"
-              min="5"
-              max="15"
-              step="0.1"
-              placeholder="예: 9"
-              required
-            >
-            <p class="muted">
-              엄지를 제외한 손바닥의 가장 넓은 부분
-            </p>
+          <div class="choice">
+            <input type="radio" id="claw"
+              name="grip" value="claw">
+            <label for="claw">
+              <span>🦅</span>클로 그립
+            </label>
           </div>
 
-          <!-- GRIP SELECTION -->
-          <div class="full">
-
-            <span class="label">그립 방식</span>
-
-            <button
-              type="button"
-              class="button grip-toggle"
-              onclick="toggleGripOptions()"
-              aria-expanded="false"
-            >
-              그립 방식 선택 +
-            </button>
-
-            <div class="grips" id="gripOptions">
-
-              <label>
-                <input type="radio" name="grip" value="palm" checked>
-                팜 그립
-              </label>
-
-              <label>
-                <input type="radio" name="grip" value="claw">
-                클로 그립
-              </label>
-
-              <label>
-                <input type="radio" name="grip" value="fingertip">
-                핑거팁
-              </label>
-
-            </div>
-          </div>
-
-          <!-- PURPOSE -->
-          <div>
-            <label for="purpose">사용 목적</label>
-            <select id="purpose">
-              <option value="fps">게임용</option>
-              <option value="work">사무·일반 작업</option>
-              <option value="all">게임과 작업 모두</option>
-            </select>
-          </div>
-
-          <!-- BUDGET -->
-          <div>
-            <label for="budget">예산</label>
-            <select id="budget">
-              <option value="50000">5만 원 이하</option>
-              <option value="100000" selected>10만 원 이하</option>
-              <option value="200000">20만 원 이하</option>
-              <option value="999999">가격 제한 없음</option>
-            </select>
-          </div>
-
-          <!-- WEIGHT -->
-          <div class="full">
-            <label for="weight">무게 선호</label>
-            <select id="weight">
-              <option value="light">가벼운 마우스 (70g 이하)</option>
-              <option value="any" selected>무게 상관없음</option>
-            </select>
+          <div class="choice">
+            <input type="radio" id="finger"
+              name="grip" value="fingertip">
+            <label for="finger">
+              <span>🤏</span>핑거팁
+            </label>
           </div>
 
         </div>
+      </div>
 
-        <button class="button submit" type="submit">
-          마우스 추천받기 →
-        </button>
+      <div>
+        <label for="purpose">사용 목적</label>
+        <select id="purpose">
+          <option value="fps">FPS / 게임</option>
+          <option value="work">사무 / 작업</option>
+          <option value="all">게임과 작업 모두</option>
+        </select>
+      </div>
 
-        <div id="error" role="alert"></div>
+      <div>
+        <label for="budget">예산</label>
+        <select id="budget">
+          <option value="50000">5만 원 이하</option>
+          <option value="100000" selected>10만 원 이하</option>
+          <option value="150000">15만 원 이하</option>
+          <option value="999999">가격 제한 없음</option>
+        </select>
+      </div>
 
-      </form>
+      <div class="full">
+        <label for="weight">무게 선호</label>
+        <select id="weight">
+          <option value="light">가벼운 마우스 (70g 이하)</option>
+          <option value="any" selected>무게 상관없음</option>
+        </select>
+      </div>
+
     </div>
-  </section>
+
+    <div class="form-bottom">
+      <div id="error" role="alert"></div>
+      <button class="btn" type="submit">
+        내 조건으로 추천받기 →
+      </button>
+    </div>
+
+  </form>
 
   <!-- RESULTS -->
-  <section class="container" id="results">
 
+  <div class="results" id="results">
+
+    <div class="kicker">YOUR RESULTS</div>
     <h2>추천 결과</h2>
-    <p class="muted" id="summary"></p>
 
-    <div class="products" id="products"></div>
+    <div class="result-summary" id="summary"></div>
 
-    <p class="muted">
-      ※ 추천은 참고용이며 실제 착용감은 개인의 손 모양과 취향에 따라 달라집니다.
-    </p>
+    <div class="product-grid" id="products"></div>
 
-  </section>
+  </div>
 
-  <!-- GRIP GUIDE -->
-  <section class="container" id="guides">
+</div>
+</section>
 
-    <h2>그립 방식 알아보기</h2>
+<!-- GUIDE -->
 
-    <div class="guide-grid">
+<section id="guide">
+<div class="wrap">
 
-      <article class="guide">
-        <h3>팜 그립</h3>
-        <p class="muted">
-          손바닥과 손가락을 마우스에 밀착하는 방식.
-        </p>
-      </article>
+  <div class="kicker">GRIP GUIDE</div>
+  <h2>그립 방식 알아보기</h2>
 
-      <article class="guide">
-        <h3>클로 그립</h3>
-        <p class="muted">
-          손가락을 구부려 마우스를 잡는 방식.
-        </p>
-      </article>
+  <div class="guide-grid">
 
-      <article class="guide">
-        <h3>핑거팁 그립</h3>
-        <p class="muted">
-          손가락 끝으로 마우스를 조작하는 방식.
-        </p>
-      </article>
+    <article class="guide">
+      <h3>✋ 팜 그립</h3>
+      <p>
+        손바닥과 손가락을 마우스에 넓게 밀착하는 방식입니다.
+        손 전체를 안정적으로 받쳐주는 형태를 선호할 수 있습니다.
+      </p>
+    </article>
 
-    </div>
-  </section>
+    <article class="guide">
+      <h3>🦅 클로 그립</h3>
+      <p>
+        손바닥 뒤쪽은 닿고 손가락은 구부려 잡는 방식입니다.
+        중간 높이의 등과 손가락 조작 공간을 살펴보세요.
+      </p>
+    </article>
+
+    <article class="guide">
+      <h3>🤏 핑거팁 그립</h3>
+      <p>
+        손가락 끝으로 마우스를 움직이는 방식입니다.
+        작고 가벼운 형태가 조작하기 편할 수 있습니다.
+      </p>
+    </article>
+
+  </div>
+</div>
+</section>
 
 </main>
 
 <footer>
+<div class="wrap">
   <strong>MouseFit</strong>
-  <p>나에게 맞는 마우스를 찾기 위한 정보 사이트.</p>
-  <p>현재 제품 정보는 테스트용 예시 데이터입니다.</p>
+  <p>Find the mouse that fits your hand.</p>
+  <p>
+    제품 정보와 가격은 테스트용 예시 데이터입니다.
+    실제 구매 전 제조사 사양과 판매 가격을 확인하세요.
+  </p>
+</div>
 </footer>
 
 <script>
 
-  // 제품 예시 데이터
-  const mice = [
-    {
-      name: "로지텍 M340",
-      length: 115,
-      width: 60,
-      height: 37,
-      weight: 58,
-      price: 45000,
-      grips: ["claw", "fingertip"],
-      purposes: ["fps"],
-      image: " ",
-      description: "작고 가벼운 형태의 테스트 제품."
-    },
-    {
-      name: "레이저 오리치 V2",
-      length: 120,
-      width: 63,
-      height: 40,
-      weight: 75,
-      price: 75000,
-      grips: ["palm", "claw"],
-      purposes: ["fps", "all"],
-      image: " ",
-      description: "게임과 일반 사용을 고려한 테스트 제품."
-    },
-    {
-      name: "레이저 Basilisk V3",
-      length: 128,
-      width: 69,
-      height: 43,
-      weight: 92,
-      price: 95000,
-      grips: ["palm"],
-      purposes: ["work", "all"],
-      image: " ",
-      description: "손바닥 지지를 고려한 테스트 제품."
-    },
-    {
-      name: "로지텍 M187",
-      length: 108,
-      width: 58,
-      height: 35,
-      weight: 65,
-      price: 39000,
-      grips: ["claw", "fingertip"],
-      purposes: ["work", "fps", "all"],
-      image: " ",
-      description: "작은 외형을 고려한 테스트 제품."
-    },
-    {
-      name: "대형 인체공학형 예시",
-      length: 132,
-      width: 72,
-      height: 46,
-      weight: 105,
-      price: 150000,
-      grips: ["palm"],
-      purposes: ["work", "all"],
-      image: " ",
-      description: "큰 외형의 테스트 제품."
-    }
-  ];
-
-  const gripNames = {
-    palm: "팜 그립",
-    claw: "클로 그립",
-    fingertip: "핑거팁"
-  };
-
-
-  // 추천 입력 화면 열기
-  function goToForm() {
-
-    const form = document.getElementById("recommend");
-
-    form.classList.add("show");
-
-    setTimeout(() => {
-      form.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-    }, 100);
-
+// 제품 테스트 데이터
+const mice = [
+  {
+    name:"컴팩트 라이트 예시",
+    length:115,
+    width:60,
+    weight:58,
+    price:45000,
+    grips:["claw","fingertip"],
+    purposes:["fps"],
+    description:"작고 가벼운 형태를 선호하는 사용자를 위한 예시 제품."
+  },
+  {
+    name:"밸런스 무선 예시",
+    length:120,
+    width:63,
+    weight:68,
+    price:79000,
+    grips:["palm","claw"],
+    purposes:["fps","all"],
+    description:"게임과 일상 사용을 함께 고려한 균형형 예시 제품."
+  },
+  {
+    name:"인체공학 데스크 예시",
+    length:128,
+    width:69,
+    weight:92,
+    price:95000,
+    grips:["palm"],
+    purposes:["work","all"],
+    description:"손바닥을 받쳐주는 형태를 고려한 작업용 예시 제품."
+  },
+  {
+    name:"미니 무선 예시",
+    length:108,
+    width:58,
+    weight:65,
+    price:39000,
+    grips:["claw","fingertip"],
+    purposes:["work","fps","all"],
+    description:"작은 크기와 휴대성을 고려한 예시 제품."
+  },
+  {
+    name:"와이드 풀사이즈 예시",
+    length:132,
+    width:72,
+    weight:105,
+    price:145000,
+    grips:["palm"],
+    purposes:["work","all"],
+    description:"큰 손과 손바닥 지지를 고려한 예시 제품."
+  },
+  {
+    name:"울트라 라이트 예시",
+    length:121,
+    width:64,
+    weight:52,
+    price:119000,
+    grips:["claw","fingertip"],
+    purposes:["fps","all"],
+    description:"가벼운 무게와 빠른 조작을 고려한 예시 제품."
   }
+];
 
+const gripNames = {
+  palm:"팜 그립",
+  claw:"클로 그립",
+  fingertip:"핑거팁"
+};
 
-  // 그립 선택지 열고 닫기
-  function toggleGripOptions() {
+function won(value) {
+  return value.toLocaleString("ko-KR")+"원";
+}
 
-    const options = document.getElementById("gripOptions");
-    const button = document.querySelector(".grip-toggle");
+// 추천 점수 계산
+function calculateRecommendations(data) {
 
-    options.classList.toggle("open");
+  const targetLength = data.handLength * 6.5;
+  const targetWidth = data.handWidth * 6.8;
 
-    const isOpen = options.classList.contains("open");
+  return mice
 
-    button.textContent = isOpen
-      ? "그립 방식 닫기 −"
-      : "그립 방식 선택 +";
+    .filter(mouse => mouse.price <= data.budget)
 
-    button.setAttribute("aria-expanded", String(isOpen));
+    .map(mouse => {
 
-  }
+      let score = 100;
 
+      const lengthDiff =
+        Math.abs(mouse.length-targetLength);
 
-  // 추천 기능
-  document.getElementById("recommendForm")
-    .addEventListener("submit", function(event) {
+      const widthDiff =
+        Math.abs(mouse.width-targetWidth);
 
-      event.preventDefault();
+      score -= lengthDiff * 0.75;
+      score -= widthDiff * 1.1;
 
-      const error = document.getElementById("error");
-      error.textContent = "";
-
-      const handLength = Number(
-        document.getElementById("length").value
-      );
-
-      const handWidth = Number(
-        document.getElementById("width").value
-      );
-
-      // 입력값 검사
-      if (
-        handLength < 10 || handLength > 25 ||
-        handWidth < 5 || handWidth > 15
-      ) {
-
-        error.textContent =
-          "손 길이는 10~25cm, 손 너비는 5~15cm로 입력해 주세요.";
-
-        return;
+      if(mouse.grips.includes(data.grip)) {
+        score += 14;
+      } else {
+        score -= 12;
       }
 
-      const grip = document.querySelector(
-        'input[name="grip"]:checked'
-      ).value;
+      if(mouse.purposes.includes(data.purpose)) {
+        score += 10;
+      }
 
-      const purpose =
-        document.getElementById("purpose").value;
-
-      const budget =
-        Number(document.getElementById("budget").value);
-
-      const weight =
-        document.getElementById("weight").value;
-
-
-      // 손 크기에 따른 기준값
-      const idealLength = handLength * 6.5;
-      const idealWidth = handWidth * 6.8;
-
-
-      // 제품별 추천 점수 계산
-      const results = mice
-
-        .filter(mouse => mouse.price <= budget)
-
-        .map(mouse => {
-
-          let score = 0;
-          const reasons = [];
-
-          if (mouse.grips.includes(grip)) {
-
-            score += 4;
-            reasons.push(gripNames[grip] + " 고려");
-
-          }
-
-          const lengthDiff = Math.abs(
-            mouse.length - idealLength
-          );
-
-          const widthDiff = Math.abs(
-            mouse.width - idealWidth
-          );
-
-          score += Math.max(0, 3 - lengthDiff / 8);
-          score += Math.max(0, 3 - widthDiff / 7);
-
-          if (mouse.purposes.includes(purpose)) {
-
-            score += 2;
-            reasons.push("사용 목적 고려");
-
-          }
-
-          if (weight === "light") {
-
-            if (mouse.weight <= 70) {
-
-              score += 3;
-              reasons.push("가벼운 무게");
-
-            } else {
-
-              score -= 3;
-
-            }
-
-          }
-
-          return {
-            ...mouse,
-            score,
-            reasons
-          };
-
-        })
-
-        .sort((a, b) => b.score - a.score)
-
-        .slice(0, 3);
-
-
-      // 추천 결과 요약
-      document.getElementById("summary").textContent =
-        `${handLength}cm 손 길이 · ${handWidth}cm 손 너비 · ${gripNames[grip]}`;
-
-
-      // 기존 결과 초기화
-      const products = document.getElementById("products");
-
-      products.replaceChildren();
-
-
-      // 추천 제품 카드 생성
-      results.forEach((mouse, index) => {
-
-        const card = document.createElement("article");
-        card.className = "product";
-
-        const visual = document.createElement("div");
-        visual.className = "mouse";
-
-        // 이미지가 있을 때만 이미지 표시
-        if (mouse.image && mouse.image.trim() !== "") {
-
-          const img = document.createElement("img");
-
-          img.src = mouse.image;
-          img.alt = mouse.name;
-          img.loading = "lazy";
-
-          img.onerror = function() {
-            visual.textContent = "🖱️";
-          };
-
-          visual.appendChild(img);
-
+      if(data.weight === "light") {
+        if(mouse.weight <= 70) {
+          score += 12;
         } else {
-
-          visual.textContent = "🖱️";
-
+          score -= 15;
         }
+      }
 
+      return {
+        ...mouse,
+        score:Math.max(0,Math.round(score))
+      };
 
-        const tag = document.createElement("span");
-        tag.className = "tag";
-        tag.textContent = `추천 후보 ${index + 1}`;
+    })
 
+    .sort((a,b)=>b.score-a.score)
 
-        const title = document.createElement("h3");
-        title.textContent = mouse.name;
+    .slice(0,3);
+}
 
+// 추천 결과 표시
+function renderResults(results,data) {
 
-        const description = document.createElement("p");
-        description.className = "muted";
-        description.textContent = mouse.description;
+  const resultsSection =
+    document.getElementById("results");
 
+  const products =
+    document.getElementById("products");
 
-        const specs = document.createElement("p");
-        specs.textContent =
-          `크기: ${mouse.length} × ${mouse.width} × ${mouse.height}mm`;
+  const summary =
+    document.getElementById("summary");
 
+  summary.textContent =
+    `손 길이 ${data.handLength}cm · 손 너비 ${data.handWidth}cm · `+
+    `${gripNames[data.grip]} · 예산 ${
+      data.budget >= 999999 ? "제한 없음" : won(data.budget)
+    }`;
 
-        const weightText = document.createElement("p");
-        weightText.textContent = `무게: ${mouse.weight}g`;
+  products.replaceChildren();
 
+  if(results.length === 0) {
+    products.textContent =
+      "선택한 예산에 맞는 제품이 없습니다.";
+  }
 
-        const priceText = document.createElement("p");
-        priceText.textContent =
-          `예시 가격: ${mouse.price.toLocaleString("ko-KR")}원`;
+  results.forEach((mouse,index)=>{
 
+    const card = document.createElement("article");
+    card.className = "product";
 
-        const reason = document.createElement("p");
-        reason.className = "muted";
+    if(index === 0) {
+      card.classList.add("best");
+    }
 
-        reason.textContent =
-          "추천 참고: " +
-          (mouse.reasons.join(", ") || "전체 조건 비교");
+    const rank = document.createElement("span");
+    rank.className = "rank";
+    rank.textContent =
+      index === 0 ? "BEST MATCH" : `추천 ${index+1}`;
 
+    const art = document.createElement("div");
+    art.className = "product-art";
+    art.innerHTML = '<span class="mouse-icon">🖱️</span>';
 
-        card.append(
-          visual,
-          tag,
-          title,
-          description,
-          specs,
-          weightText,
-          priceText,
-          reason
-        );
+    const title = document.createElement("h3");
+    title.textContent = mouse.name;
 
-        products.appendChild(card);
+    const desc = document.createElement("p");
+    desc.className = "product-desc";
+    desc.textContent = mouse.description;
 
-      });
+    const specs = document.createElement("div");
+    specs.className = "specs";
 
+    [
+      ["무게",mouse.weight+"g"],
+      ["길이",mouse.length+"mm"],
+      ["너비",mouse.width+"mm"]
+    ].forEach(([label,value])=>{
 
-      // 결과 화면 표시
-      const resultSection = document.getElementById("results");
+      const item = document.createElement("div");
+      item.className = "spec";
 
-      resultSection.style.display = "block";
+      const b = document.createElement("b");
+      b.textContent = value;
 
-      resultSection.classList.remove("fade-up");
+      const span = document.createElement("span");
+      span.textContent = label;
 
-      requestAnimationFrame(() => {
-
-        resultSection.classList.add("fade-up");
-
-      });
-
-      resultSection.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
+      item.append(b,span);
+      specs.append(item);
 
     });
+
+    const reason = document.createElement("p");
+    reason.className = "reason";
+    reason.textContent =
+      "추천 이유: 손 크기, 그립, 사용 목적 및 무게 비교";
+
+    const row = document.createElement("div");
+    row.className = "price-row";
+
+    const price = document.createElement("span");
+    price.className = "price";
+    price.textContent = won(mouse.price);
+
+    const match = document.createElement("span");
+    match.textContent = `적합도 ${mouse.score}점`;
+
+    row.append(price,match);
+
+    card.append(
+      rank,
+      art,
+      title,
+      desc,
+      specs,
+      reason,
+      row
+    );
+
+    products.append(card);
+
+  });
+
+  resultsSection.classList.add("show");
+
+  resultsSection.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+
+}
+
+// 입력 폼 실행
+document
+.getElementById("recommendForm")
+.addEventListener("submit",event=>{
+
+  event.preventDefault();
+
+  const error =
+    document.getElementById("error");
+
+  const handLength =
+    Number(document.getElementById("handLength").value);
+
+  const handWidth =
+    Number(document.getElementById("handWidth").value);
+
+  if(handLength < 10 || handLength > 25) {
+    error.textContent =
+      "손 길이를 10~25cm 사이로 입력해 주세요.";
+    return;
+  }
+
+  if(handWidth < 5 || handWidth > 15) {
+    error.textContent =
+      "손 너비를 5~15cm 사이로 입력해 주세요.";
+    return;
+  }
+
+  error.textContent = "";
+
+  const data = {
+
+    handLength,
+    handWidth,
+
+    grip:
+      document.querySelector(
+        'input[name="grip"]:checked'
+      ).value,
+
+    purpose:
+      document.getElementById("purpose").value,
+
+    budget:
+      Number(document.getElementById("budget").value),
+
+    weight:
+      document.getElementById("weight").value
+
+  };
+
+  const recommendations =
+    calculateRecommendations(data);
+
+  renderResults(recommendations,data);
+
+});
 
 </script>
 
