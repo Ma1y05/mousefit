@@ -1,531 +1,490 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MouseFit | 나에게 맞는 마우스 찾기</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MouseFit | 나에게 맞는 마우스</title>
+<style>
+:root{--bg:#050807;--panel:#0b1510;--panel2:#102017;--green:#c8ff00;--green2:#9dff00;--text:#f4ffe9;--muted:#a3b39f;--line:#29442a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 12%,#193b19 0%,transparent 32%),radial-gradient(ellipse at 85% 38%,#102c22 0%,transparent 34%),var(--bg);color:var(--text);font-family:Inter,Pretendard,"Noto Sans KR",Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid #c8ff0028;position:sticky;top:0;background:#050807eF;backdrop-filter:blur(18px);z-index:10;box-shadow:0 5px 30px #9dff0009}
+.logo{font-size:22px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--green);text-shadow:0 0 8px #c8ff00,0 0 22px #9dff00aa}.nav{display:flex;gap:24px}.nav button{background:none;border:0;color:var(--muted);font-size:14px}.nav button:hover{color:var(--green)}
+.nav button.home-btn{color:var(--green);font-weight:800;text-shadow:0 0 12px #c8ff0088}.nav button.home-btn:hover{transform:translateY(-2px);text-shadow:0 0 18px #c8ff00}
+main{overflow:hidden}.hero{min-height:calc(100vh - 76px);padding:90px 8% 80px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px;max-width:1400px;margin:auto}
+.eyebrow{color:var(--green);font-size:12px;letter-spacing:3px;font-weight:800;text-shadow:0 0 12px #c8ff0077}.hero h1{font-size:clamp(44px,6vw,78px);line-height:1.06;letter-spacing:-4px;margin:20px 0}.hero h1 em{font-style:normal;color:var(--green)}.hero p{color:var(--muted);line-height:1.8;max-width:490px;font-size:16px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{border:1px solid var(--line);padding:15px 22px;border-radius:12px;font-weight:800;transition:.25s transform,.25s background,.25s box-shadow}.btn:hover{transform:translateY(-3px)}.primary{background:var(--green);color:#10160c;border-color:var(--green);box-shadow:0 0 12px #c8ff0066,0 0 32px #9dff0033,0 8px 30px #b6ff5c22}.primary:hover{background:#c9ff85;box-shadow:0 0 18px #c8ff0099,0 0 45px #9dff0055}.secondary{background:#ffffff08;color:var(--text)}.secondary:hover{border-color:var(--green);color:var(--green)}
+.hero-art{min-height:420px;display:grid;place-items:center;position:relative}.orb{width:min(36vw,390px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#527a20,#1b321b 48%,#07100b 76%);border:1px solid #c8ff0088;box-shadow:0 0 28px #c8ff0033,0 0 100px #9dff0030,inset 0 0 60px #c8ff0022;display:grid;place-items:center;animation:float 5s ease-in-out infinite}.mouse-shape{font-size:clamp(120px,18vw,220px);filter:drop-shadow(0 18px 20px #0009);transform:rotate(-25deg);animation:tilt 6s ease-in-out infinite}.orbit{position:absolute;width:min(44vw,480px);aspect-ratio:1;border:1px solid #c8ff0055;border-radius:50%;box-shadow:0 0 22px #c8ff001c,inset 0 0 22px #c8ff0012;animation:spin 22s linear infinite}.orbit:after{content:"";position:absolute;top:8%;left:18%;width:9px;height:9px;background:var(--green);border-radius:50%;box-shadow:0 0 20px var(--green)}
+@keyframes float{50%{transform:translateY(-15px)}}@keyframes tilt{50%{transform:rotate(-17deg) translateY(-8px)}}@keyframes spin{to{transform:rotate(360deg)}}
+.section{padding:90px 8%;max-width:1150px;margin:auto}.section-head{text-align:center;margin-bottom:38px}.section-head h2{font-size:clamp(30px,4vw,46px);letter-spacing:-2px;margin:12px 0}.section-head p{color:var(--muted);line-height:1.7}
+.panel{background:linear-gradient(145deg,#101d13ee,#07100bee);border:1px solid #8dff0044;border-radius:24px;padding:clamp(20px,4vw,42px);box-shadow:0 0 0 1px #c8ff000d,0 0 35px #8dff0015,0 25px 80px #0008;position:relative;overflow:hidden}.panel:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#c8ff0008 48%,transparent 72%)}
+.hidden-section{display:none}.hidden-section.show{display:block;animation:sectionIn .65s cubic-bezier(.2,.8,.2,1) both}@keyframes sectionIn{from{opacity:0;transform:translateY(28px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.progress-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:12px}.progress{height:6px;background:#273229;border-radius:20px;overflow:hidden;margin-bottom:30px}.progress span{display:block;height:100%;width:16.666%;background:var(--green);border-radius:20px;transition:width .5s ease}
+.step{display:none;min-height:310px;animation:stepIn .45s ease both}.step.active{display:block}@keyframes stepIn{from{opacity:0;transform:translateX(25px)}to{opacity:1;transform:translateX(0)}}
+.step h3{font-size:27px;margin:5px 0 10px}.hint{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 25px}
+.field{max-width:540px}.field label{display:block;font-size:14px;color:#dbe5dc;margin:15px 0 9px}.field input,.field select{width:100%;padding:16px 15px;background:#080e0a;border:1px solid #344338;border-radius:11px;color:white;outline:none;transition:.2s}.field input:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #b6ff5c18}.unit{color:var(--muted);font-size:12px;margin-top:8px}
+.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.choice{background:#0b120d;border:1px solid #344338;border-radius:15px;padding:18px 12px;color:white;text-align:left;transition:.25s;min-height:115px}.choice:hover{transform:translateY(-4px);border-color:var(--green);box-shadow:0 0 18px #c8ff0025}.choice.selected{border-color:var(--green);background:#c8ff0018;box-shadow:inset 0 0 0 1px var(--green),0 0 22px #c8ff0030}.choice strong{display:block;margin-bottom:8px}.choice small{color:var(--muted);line-height:1.5}
+.grip-detail{margin-top:16px;padding:16px 18px;background:#b6ff5c0d;border:1px solid #b6ff5c33;border-radius:13px;color:#dcebd5;line-height:1.7;min-height:65px}
+.step-actions{display:flex;justify-content:space-between;gap:12px;margin-top:25px}.step-actions button:disabled{opacity:.35;cursor:not-allowed}
+.grip-guide{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grip-card{background:#0b120d;border:1px solid var(--line);border-radius:16px;padding:22px;cursor:pointer;transition:.3s}.grip-card:hover,.grip-card.open{border-color:var(--green);transform:translateY(-5px);box-shadow:0 0 24px #c8ff0025,inset 0 0 18px #c8ff0008}.grip-icon{font-size:34px}.grip-card h3{margin:12px 0 7px}.grip-card p{color:var(--muted);font-size:13px;line-height:1.7}.grip-extra{display:none;color:#d7e7d4!important;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.grip-card.open .grip-extra{display:block;animation:sectionIn .3s ease}
+.result-wrap{display:none}.result-wrap.show{display:block;animation:sectionIn .6s ease}.result-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}.result-top h2{margin:0;font-size:30px}.result-count{color:var(--green);font-weight:800}.result-card{display:grid;grid-template-columns:.85fr 1.15fr;background:linear-gradient(130deg,#18251b,#0d130f);border:1px solid #b7ff0066;border-radius:24px;overflow:hidden;min-height:360px;animation:cardIn .45s ease;box-shadow:0 0 25px #c8ff001e,0 0 70px #9dff0010}.result-visual{display:grid;place-items:center;background:radial-gradient(circle,#527a20,#172a18 42%,#07100b 72%);font-size:clamp(100px,17vw,180px);position:relative;box-shadow:inset 0 0 55px #c8ff001c}.result-visual:after{content:"MOUSEFIT PICK";position:absolute;bottom:22px;letter-spacing:3px;font-size:10px;color:#a9c29d}.result-info{padding:clamp(22px,4vw,42px)}.tag{display:inline-block;background:#b6ff5c18;color:var(--green);border:1px solid #b6ff5c55;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:800}.result-info h3{font-size:32px;margin:16px 0 8px}.result-info p{color:var(--muted);line-height:1.7}.specs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.spec{background:#080e0a;border:1px solid var(--line);padding:10px 13px;border-radius:10px;font-size:13px}.score{font-size:14px;color:var(--green);font-weight:800}.carousel-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin:22px 0}.arrow{width:48px;height:48px;border-radius:50%;border:1px solid #51634d;background:#101811;color:var(--green);font-size:24px;transition:.2s}.arrow:hover{background:var(--green);color:#10160c;transform:scale(1.08)}.dots{display:flex;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#465246;border:0;padding:0}.dot.active{background:var(--green);width:24px;border-radius:8px}
+footer{text-align:center;padding:45px 20px;color:#748176;border-top:1px solid #ffffff12;font-size:12px}
+@keyframes cardIn{from{opacity:.3;transform:translateX(25px) scale(.985)}to{opacity:1;transform:none}}
+.tag,.score{ text-shadow:0 0 12px #c8ff0066 }.arrow{box-shadow:0 0 14px #c8ff001c}.arrow:hover{box-shadow:0 0 24px #c8ff0077}::selection{background:#c8ff00;color:#071007}
+@media(max-width:760px){header{padding:0 5%;height:65px}.nav{gap:10px}.nav button{font-size:12px}.hero{grid-template-columns:1fr;padding:70px 7% 35px;text-align:center;gap:15px}.hero p{margin:auto}.actions{justify-content:center}.hero-art{min-height:300px}.orb{width:260px}.orbit{width:310px}.section{padding:65px 6%}.choice-grid,.grip-guide{grid-template-columns:1fr}.step{min-height:360px}.result-card{grid-template-columns:1fr}.result-visual{min-height:210px}.result-visual:after{bottom:12px}.result-info h3{font-size:27px}}
 
-    html {
-      scroll-behavior: smooth;
-    }
+/* MOUSEFIT ambient neon environment */
+body{position:relative;isolation:isolate}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.28;
+ background-image:linear-gradient(#aaff0010 1px,transparent 1px),linear-gradient(90deg,#aaff0010 1px,transparent 1px);
+ background-size:58px 58px;mask-image:
+            linear-gradient(to bottom,transparent 0%,black 22%,black 82%,transparent 100%)}
+.neon-grid-floor{position:absolute;left:-15%;right:-15%;bottom:-130px;height:300px;pointer-events:none;z-index:-1;
+ background-image:linear-gradient(#baff0030 1px,transparent 1px),linear-gradient(90deg,#baff0030 1px,transparent 1px);
+ background-size:42px 42px;transform:perspective(260px) rotateX(58deg);transform-origin:top;
+ mask-image:linear-gradient(to bottom,black,transparent 85%);filter:drop-shadow(0 0 8px #aaff0033);animation:gridPulse 5s ease-in-out infinite}
+.hero{position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:8% -8%;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 65%,#aaff0012,transparent 58%),repeating-linear-gradient(135deg,transparent 0 54px,#baff0008 55px,transparent 56px 110px);
+ mask-image:radial-gradient(ellipse,black,transparent 72%)}
+.hero-art:after{content:"";position:absolute;width:min(48vw,520px);height:min(48vw,520px);border:1px solid #c8ff0022;border-radius:50%;box-shadow:0 0 55px #aaff0010,inset 0 0 55px #aaff000c;animation:ringBreathe 4s ease-in-out infinite;pointer-events:none}
+.section{position:relative}
+.panel,.grip-card,.result-card{backdrop-filter:blur(8px)}
+.panel:after{content:"";position:absolute;top:0;left:-70%;width:45%;height:1px;background:linear-gradient(90deg,transparent,#c8ff00,transparent);box-shadow:0 0 14px #c8ff00;animation:panelSweep 7s ease-in-out infinite;pointer-events:none}
+@keyframes gridPulse{50%{opacity:.55;filter:drop-shadow(0 0 15px #aaff0066)}}
+@keyframes ringBreathe{50%{transform:scale(1.035);opacity:.55}}
+@keyframes panelSweep{0%,35%{left:-70%;opacity:0}45%{opacity:1}75%,100%{left:130%;opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #050a08;
-      color: #f2fff8;
-      overflow-x: hidden;
-    }
+/* Circuit-board ambience replaces floating particles */
+.circuit-overlay{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.48}
+.circuit-traces{stroke-dasharray:7 13;animation:circuitFlow 24s linear infinite}
+.circuit-pulses{opacity:.48;animation:circuitPulse 5s ease-in-out infinite alternate}
+header,main,footer{position:relative;z-index:1}
+@keyframes circuitFlow{to{stroke-dashoffset:-160}}
+@keyframes circuitPulse{from{opacity:.22}to{opacity:.62}}
+@media(prefers-reduced-motion:reduce){.circuit-traces,.circuit-pulses{animation:none}}
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: -30%;
-      z-index: -1;
-      background:
-        radial-gradient(ellipse at 20% 30%, #00ff8a35, transparent 35%),
-        radial-gradient(ellipse at 80% 60%, #00ffb020, transparent 35%),
-        radial-gradient(ellipse at 50% 100%, #00a86b25, transparent 40%);
-      filter: blur(55px);
-      animation: aurora 12s ease-in-out infinite alternate;
-    }
+/* === NEON SHOWTIME UPGRADE === */
+:root{--green:#d7ff00;--green2:#a8ff18;--glow:rgba(190,255,0,.34)}
+body{background-color:#030605;background-image:radial-gradient(ellipse at 15% 8%,rgba(116,255,0,.16),transparent 34%),radial-gradient(ellipse at 88% 24%,rgba(0,255,170,.10),transparent 30%),radial-gradient(ellipse at 50% 100%,rgba(154,255,0,.10),transparent 42%);}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;background-image:linear-gradient(rgba(185,255,0,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(185,255,0,.10) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+header,.hero,.panel,.guide-card,.result-card{position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;width:min(58vw,620px);aspect-ratio:1;border-radius:50%;right:-8%;top:2%;background:radial-gradient(circle,rgba(193,255,0,.17),rgba(91,255,0,.06) 42%,transparent 70%);filter:blur(8px);animation:haloPulse 5s ease-in-out infinite}
+.hero:after{content:"";position:absolute;z-index:-1;inset:8% 0 0;background:linear-gradient(110deg,transparent 20%,rgba(206,255,0,.045) 48%,transparent 72%);transform:skewY(-8deg);pointer-events:none}
+@keyframes haloPulse{0%,100%{transform:scale(.92);opacity:.65}50%{transform:scale(1.12);opacity:1}}
+button,.btn,.choice{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease}
+button:hover,.btn:hover,.choice:hover{transform:translateY(-3px);box-shadow:0 9px 30px rgba(179,255,0,.20),0 0 0 1px rgba(212,255,0,.18)}
+button:active,.btn:active,.choice:active{transform:translateY(0) scale(.98)}
+button.primary,.btn-primary,.hero button{position:relative;overflow:hidden;box-shadow:0 0 22px rgba(193,255,0,.24),inset 0 0 18px rgba(255,255,255,.10)}
+button.primary:after,.btn-primary:after,.hero button:after{content:"";position:absolute;top:-80%;left:-45%;width:32%;height:260%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shinePass 4.2s ease-in-out infinite}
+@keyframes shinePass{0%,58%{left:-50%}85%,100%{left:130%}}
+.panel,.guide-card,.result-card{border-color:rgba(190,255,0,.24);box-shadow:0 18px 60px rgba(0,0,0,.35),0 0 30px rgba(145,255,0,.055)}
+.panel:before,.guide-card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(216,255,0,.42),transparent 35%,rgba(0,255,170,.16) 72%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.choice.selected,.guide-card.open{box-shadow:0 0 0 1px var(--green),0 0 28px rgba(196,255,0,.18);background:linear-gradient(145deg,rgba(190,255,0,.12),rgba(9,24,13,.9))}
+.result-visual{filter:drop-shadow(0 0 24px rgba(190,255,0,.35));animation:mouseFloat 3.4s ease-in-out infinite}
+@keyframes mouseFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+.tag,.score{ text-shadow:0 0 16px rgba(196,255,0,.35)}
+.progress-bar,.progress-fill{box-shadow:0 0 14px rgba(190,255,0,.65)}
+.dot.active{box-shadow:0 0 0 4px rgba(190,255,0,.12),0 0 18px rgba(190,255,0,.8)}
+input:focus,select:focus{outline:none;border-color:var(--green)!important;box-shadow:0 0 0 3px rgba(190,255,0,.12),0 0 20px rgba(190,255,0,.12)}
+footer{border-top:1px solid rgba(190,255,0,.12);text-shadow:0 0 14px rgba(190,255,0,.12)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 
-    @keyframes aurora {
-      from { transform: translate(-3%, -2%) rotate(0deg); }
-      to { transform: translate(3%, 2%) rotate(8deg); }
-    }
+/* === EXTREME EMERALD AURORA + LIGHT WAVES === */
+html,body{background-color:#020604}
+body{background-image:radial-gradient(ellipse at 8% 12%,rgba(30,255,105,.19),transparent 38%),radial-gradient(ellipse at 88% 22%,rgba(0,255,170,.15),transparent 36%),radial-gradient(ellipse at 48% 92%,rgba(130,255,0,.14),transparent 42%),linear-gradient(180deg,#020604,#050b08 55%,#020604)}
+.aurora-bg{position:fixed;inset:-18%;z-index:-1;overflow:hidden;pointer-events:none;isolation:isolate;filter:saturate(1.45)}
+.aurora-bg span{position:absolute;display:block;border-radius:50%;mix-blend-mode:screen;will-change:transform,opacity;}
+.aurora-bg .aurora-one{width:78vw;height:48vw;left:-10%;top:2%;background:linear-gradient(112deg,transparent 8%,rgba(0,255,102,.03) 22%,rgba(72,255,0,.27) 42%,rgba(0,255,190,.23) 58%,rgba(0,255,90,.04) 76%,transparent 90%);filter:blur(54px);transform:rotate(-18deg);animation:auroraFlowOne 15s ease-in-out infinite alternate}
+.aurora-bg .aurora-two{width:82vw;height:42vw;right:-12%;top:18%;background:linear-gradient(105deg,transparent 5%,rgba(0,255,157,.04) 20%,rgba(0,255,119,.24) 43%,rgba(181,255,0,.22) 61%,transparent 86%);filter:blur(66px);transform:rotate(21deg);animation:auroraFlowTwo 19s ease-in-out infinite alternate}
+.aurora-bg .aurora-three{width:95vw;height:34vw;left:2%;bottom:0;background:linear-gradient(90deg,transparent,rgba(141,255,0,.17),rgba(0,255,164,.18),rgba(81,255,0,.12),transparent);filter:blur(72px);animation:auroraFlowThree 13s ease-in-out infinite alternate}
+.aurora-bg .aurora-core{width:42vw;height:42vw;left:28%;top:20%;background:radial-gradient(circle,rgba(170,255,0,.12),rgba(0,255,120,.08) 35%,transparent 70%);filter:blur(35px);animation:corePulse 8s ease-in-out infinite}
+.aurora-bg:before,.aurora-bg:after{content:"";position:absolute;inset:0;pointer-events:none}
+.aurora-bg:before{background:repeating-linear-gradient(168deg,transparent 0 42px,rgba(126,255,0,.055) 43px,transparent 45px 88px);mask-image:radial-gradient(ellipse at 50% 42%,black,transparent 72%);opacity:.55;animation:waveDrift 22s linear infinite}
+.aurora-bg:after{background:radial-gradient(ellipse at 50% 50%,transparent 20%,rgba(0,0,0,.1) 65%,rgba(0,0,0,.5) 100%)}
+.hero{isolation:isolate}
+.hero:before{background:radial-gradient(ellipse at 50% 52%,rgba(125,255,0,.2),rgba(0,255,148,.08) 38%,transparent 72%),repeating-linear-gradient(145deg,transparent 0 42px,rgba(159,255,0,.06) 43px,transparent 45px 88px);filter:blur(1px);animation:heroAurora 9s ease-in-out infinite alternate}
+.hero-art:after{border-color:rgba(154,255,0,.38);box-shadow:0 0 70px rgba(75,255,0,.18),inset 0 0 70px rgba(0,255,150,.12)}
+.orb{box-shadow:0 0 40px rgba(156,255,0,.42),0 0 125px rgba(0,255,132,.24),inset 0 0 75px rgba(185,255,0,.16);border-color:rgba(193,255,0,.8)}
+.orbit{border-color:rgba(154,255,0,.42);box-shadow:0 0 32px rgba(0,255,140,.2),inset 0 0 32px rgba(155,255,0,.1)}
+.panel{box-shadow:0 0 0 1px rgba(180,255,0,.12),0 0 65px rgba(75,255,0,.12),0 25px 90px #000b}
+@keyframes auroraFlowOne{0%{transform:translate3d(-5%,0,0) rotate(-18deg) scale(.9)}100%{transform:translate3d(13%,13%,0) rotate(-8deg) scale(1.18)}}
+@keyframes auroraFlowTwo{0%{transform:translate3d(8%,-8%,0) rotate(21deg) scale(1.05)}100%{transform:translate3d(-12%,12%,0) rotate(8deg) scale(.88)}}
+@keyframes auroraFlowThree{0%{transform:translateX(-9%) scaleX(.86);opacity:.55}100%{transform:translateX(9%) scaleX(1.12);opacity:1}}
+@keyframes corePulse{0%,100%{transform:scale(.82);opacity:.55}50%{transform:scale(1.2);opacity:1}}
+@keyframes waveDrift{to{background-position:0 180px}}
+@keyframes heroAurora{to{transform:translateY(16px) scale(1.04);opacity:.9}}
+@media(max-width:760px){.aurora-bg{inset:-10% -35%}.aurora-bg .aurora-one,.aurora-bg .aurora-two{width:125vw;height:75vw}.aurora-bg .aurora-three{width:140vw;height:60vw}.aurora-bg 
+                        .aurora-core{width:90vw;height:90vw}}
+@media(prefers-reduced-motion:reduce){.aurora-bg span,.aurora-bg:before{animation:none!important}}
 
-    header {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      padding: 22px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #050a08cc;
-      backdrop-filter: blur(15px);
-      border-bottom: 1px solid #00ff8840;
-      z-index: 100;
-    }
 
-    .logo {
-      color: #00ff91;
-      font-size: 25px;
-      font-weight: 900;
-      cursor: pointer;
-      text-shadow: 0 0 15px #00ff91;
-    }
+/* === DARK GRAPHITE + CONTROLLED NEON / ABOUT === */
+html,body{background-color:#030506}
+body{background-image:radial-gradient(ellipse at 12% 10%,rgba(45,145,75,.075),transparent 34%),radial-gradient(ellipse at 88% 28%,rgba(0,150,125,.055),transparent 32%),radial-gradient(ellipse at 50% 100%,rgba(80,135,25,.045),transparent 40%),linear-gradient(180deg,#030506 0%,#070b09 48%,#030506 100%)}
+.aurora-bg{filter:saturate(.78) brightness(.68)}
+.aurora-bg .aurora-one{opacity:.55;background:linear-gradient(112deg,transparent 8%,rgba(0,255,102,.015) 22%,rgba(72,255,0,.12) 42%,rgba(0,255,190,.09) 58%,rgba(0,255,90,.02) 76%,transparent 90%)}
+.aurora-bg .aurora-two{opacity:.48;background:linear-gradient(105deg,transparent 5%,rgba(0,255,157,.015) 20%,rgba(0,255,119,.11) 43%,rgba(181,255,0,.09) 61%,transparent 86%)}
+.aurora-bg .aurora-three{opacity:.38}
+.aurora-bg .aurora-core{opacity:.48}
+.aurora-bg:before{opacity:.22}
+.hero:before{background:radial-gradient(ellipse at 50% 52%,rgba(125,255,0,.075),rgba(0,255,148,.035) 38%,transparent 72%),repeating-linear-gradient(145deg,transparent 0 42px,rgba(159,255,0,.025) 43px,transparent 45px 88px)}
+.orb{background:radial-gradient(circle at 35% 30%,#34452b,#141d17 48%,#050908 76%);box-shadow:0 0 28px rgba(156,255,0,.2),0 0 80px rgba(0,255,132,.10),inset 0 0 65px rgba(185,255,0,.08);border-color:rgba(193,255,0,.48)}
+.orbit{border-color:rgba(154,255,0,.22);box-shadow:0 0 22px rgba(0,255,140,.09),inset 0 0 22px rgba(155,255,0,.05)}
+.panel{background:linear-gradient(145deg,rgba(13,18,16,.98),rgba(5,9,8,.98));border-color:rgba(141,255,0,.25);box-shadow:0 0 0 1px rgba(180,255,0,.05),0 0 38px rgba(75,255,0,.055),0 25px 80px #000b}
+.field input,.field select,.choice,.grip-card,.spec{background:#080c0b}
+.choice.selected{background:linear-gradient(145deg,rgba(190,255,0,.10),rgba(9,15,12,.96))}
+.about-section{position:relative;padding:35px 8% 100px;max-width:1400px;margin:0 auto}
+.about-inner{border-top:1px solid rgba(180,255,0,.12);padding-top:68px}
+.about-section .section-head{max-width:760px;margin-bottom:34px}
+.about-section h2{font-size:clamp(30px,4vw,46px);line-height:1.2;letter-spacing:-1.5px;margin:14px 0}
+.about-section h2 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(200,255,0,.22)}
+.about-section .section-head p{color:var(--muted);line-height:1.8;max-width:680px}
+.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.about-card{position:relative;min-height:220px;padding:25px 24px;border:1px solid rgba(180,255,0,.15);border-radius:18px;background:linear-gradient(145deg,rgba(15,21,18,.96),rgba(6,10,9,.96));box-shadow:0 18px 45px #0005;transition:.25s transform,.25s border-color,.25s box-shadow}
+.about-card:hover{transform:translateY(-5px);border-color:rgba(200,255,0,.42);box-shadow:0 0 28px rgba(150,255,0,.08),0 18px 45px #0007}
+.about-number{position:absolute;right:22px;top:20px;color:#657265;font-size:11px;letter-spacing:2px}
+.about-icon{font-size:30px;color:var(--green);text-shadow:0 0 18px rgba(200,255,0,.45);margin-bottom:17px}
+.about-card h3{font-size:18px;margin:0 0 10px}.about-card p{font-size:13px;color:var(--muted);line-height:1.8;margin:0}
+.about-cta{margin-top:20px;padding:25px 28px;border:1px solid rgba(180,255,0,.18);border-radius:18px;background:linear-gradient(100deg,rgba(17,26,20,.96),rgba(7,11,9,.96));display:flex;align-items:center;justify-content:space-between;gap:20px}
+.about-cta strong{font-size:18px}.about-cta p{margin:7px 0 0;color:var(--muted);font-size:13px}
+@media(max-width:760px){.about-section{padding:20px 6% 65px}.about-inner{padding-top:45px}.about-grid{grid-template-columns:1fr}.about-card{min-height:0}.about-cta{align-items:flex-start;flex-direction:column}}
 
-    nav {
-      display: flex;
-      gap: 25px;
-    }
 
-    nav a {
-      color: #c8e5d5;
-      text-decoration: none;
-      cursor: pointer;
-      transition: .3s;
-    }
+/* Result area: turn the lower blank space into a useful fit report */
+.match-insights{margin:54px 0 8px;padding:34px clamp(18px,4vw,38px);border:1px solid #aaff0038;border-radius:24px;background:linear-gradient(145deg,#0d1a11ed,#060b08f2);box-shadow:0 0 35px #9dff0010,inset 0 1px #d7ff0010;position:relative;overflow:hidden}
+.match-insights:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 8% 0%,#baff0012,transparent 45%),linear-gradient(115deg,transparent 30%,#baff0008 50%,transparent 70%)}
+.insight-heading{text-align:center;position:relative}.insight-heading h3{font-size:clamp(23px,3vw,32px);margin:10px 0}.insight-heading p{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 26px}
+.insight-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative}
+.insight-card{min-height:160px;padding:20px 17px;border-radius:16px;border:1px solid #baff0025;background:linear-gradient(145deg,#142219,#09100b);box-shadow:inset 0 0 22px #baff0007;transition:.25s}
+.insight-card:hover{transform:translateY(-5px);border-color:#c8ff0088;box-shadow:0 0 24px #baff0018}
+.insight-icon{display:block;color:var(--green);font-size:23px;text-shadow:0 0 14px #baff00;margin-bottom:12px}.insight-card small{display:block;color:#8ba28a;font-size:10px;letter-spacing:2px;font-weight:800}.insight-card strong{display:block;font-size:17px;margin:8px 0;color:#efffdc}.insight-card p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+.fit-tip{display:flex;gap:15px;align-items:flex-start;margin-top:16px;padding:20px 22px;border:1px solid #00d99b38;border-radius:15px;background:linear-gradient(100deg,#00d99b10,#baff0008)}.tip-mark{font-size:23px;color:#9dffb8;text-shadow:0 0 14px #00e6a0}.fit-tip strong{display:block;margin-bottom:6px;color:#caffb3}.fit-tip p{margin:0;color:#aebfae;font-size:13px;line-height:1.75}
+/* Brighter layered circuit traces with moving highlights */
+.circuit-overlay{opacity:.78;filter:drop-shadow(0 0 5px #9dff0030)}
+.circuit-traces{stroke-width:1.8;stroke-dasharray:10 11;animation:circuitFlow 13s linear infinite}
+.circuit-secondary{stroke-dasharray:3 10;animation:secondaryFlow 22s linear infinite;filter:drop-shadow(0 0 5px #aaff00)}
+.circuit-dashes{stroke-dasharray:2 24;animation:dashFlash 7s linear infinite;filter:drop-shadow(0 0 7px #d7ff00)}
+.circuit-nodes{animation:nodeFlicker 3.6s ease-in-out infinite alternate}
+.circuit-rings{opacity:.55;filter:drop-shadow(0 0 5px #00e6a0);animation:ringCircuit 6s ease-in-out infinite alternate}
+@keyframes secondaryFlow{to{stroke-dashoffset:180}}
+@keyframes dashFlash{to{stroke-dashoffset:-260}}
+@keyframes nodeFlicker{from{opacity:.45}to{opacity:1}}
+@keyframes ringCircuit{from{opacity:.22;transform:translateY(0)}to{opacity:.75;transform:translateY(-2px)}}
+@media(max-width:760px){.insight-grid{grid-template-columns:repeat(2,1fr)}.match-insights{margin-top:38px;padding:25px 16px}.insight-card{min-height:145px;padding:16px 13px}}
+@media(max-width:420px){.insight-grid{grid-template-columns:1fr}.insight-card{min-height:0}}
+@media(prefers-reduced-motion:reduce){.circuit-secondary,.circuit-dashes,.circuit-nodes,.circuit-rings{animation:none}}
 
-    nav a:hover {
-      color: #00ff91;
-      text-shadow: 0 0 12px #00ff91;
-    }
 
-    section {
-      padding: 120px 8%;
-      min-height: 100vh;
-    }
+/* Final polish: clickable wordmark, readable content zones, compact result ending */
+.logo{appearance:none;background:transparent;border:0;padding:8px 0;color:var(--text);font:inherit;font-size:22px;font-weight:900;letter-spacing:-1px;cursor:pointer;text-align:left;text-shadow:0 0 14px rgba(0,0,0,.8);transition:.2s}
+.logo:hover{color:#efffdc;transform:translateY(-1px);text-shadow:0 0 18px rgba(200,255,0,.35)}
+.logo:focus-visible{outline:2px solid var(--green);outline-offset:6px;border-radius:4px}
+/* Keep circuit details around the perimeter rather than behind important copy. */
+.circuit-overlay{z-index:0;opacity:.62;mask-image:radial-gradient(ellipse at center,transparent 0%,transparent 38%,rgba(0,0,0,.35) 60%,#000 88%);-webkit-mask-image:radial-gradient(ellipse at center,transparent 0%,transparent 38%,rgba(0,0,0,.35) 60%,#000 88%)}
+header,main,footer{position:relative;z-index:1}
+.hero>div:first-of-type{position:relative;isolation:isolate;padding:24px 26px 26px;margin-left:-26px;border-radius:22px;background:linear-gradient(100deg,rgba(2,8,5,.82),rgba(2,8,5,.52) 76%,transparent);text-shadow:0 2px 12px #000}
+.hero>div:first-of-type p{color:#c0cfbd}
+.section-head{position:relative;isolation:isolate;text-shadow:0 2px 12px #000}
+.section-head:before{content:"";position:absolute;z-index:-1;inset:-12px -24px;border-radius:20px;background:radial-gradient(ellipse,rgba(2,8,5,.72),rgba(2,8,5,.34) 65%,transparent 100%);pointer-events:none}
+.result-info{background:linear-gradient(115deg,rgba(7,14,9,.42),rgba(7,14,9,.12));text-shadow:0 1px 8px #000}
+.about-card,.insight-card,.fit-tip{position:relative;isolation:isolate}
+.finder-section{padding-bottom:34px}
+.finder-section:has(.result-wrap.show){padding-bottom:22px}
+.match-insights{margin-top:30px;margin-bottom:0}
+.fit-tip{background:linear-gradient(100deg,rgba(0,217,155,.10),rgba(186,255,0,.07));}
+@media(max-width:760px){.hero>div:first-of-type{margin:0;padding:18px 12px;background:linear-gradient(180deg,rgba(2,8,5,.7),rgba(2,8,5,.38));}.finder-section{padding-bottom:26px}.match-insights{margin-top:24px}}
 
-    .hero {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-    }
+/* Layout refinement: lift the hero mouse and remove the unused tail below results. */
+.hero-art{transform:translateY(-34px)}
+.hero-art .orb{transform:translateY(-8px)}
+@media(max-width:760px){.hero-art{transform:translateY(-18px)}}
+/* Keep the result view ending tight: no oversized section/footer gap after the fit report. */
+.finder-section:has(.result-wrap.show){padding-bottom:0;margin-bottom:0}
+.result-wrap.show{margin-bottom:0;padding-bottom:0}
+.result-wrap.show .match-insights{margin-bottom:0}
+.finder-section:has(.result-wrap.show) + #guide{display:none}
+footer{padding:18px 20px;margin-top:0}
 
-    .hero h1 {
-      font-size: clamp(45px, 8vw, 85px);
-      margin-bottom: 20px;
-      background: linear-gradient(90deg, #ffffff, #00ff91);
-      background-clip: text;
-      color: transparent;
-    }
 
-    .hero p {
-      color: #b5d4c3;
-      font-size: 18px;
-      line-height: 1.8;
-      margin-bottom: 35px;
-    }
+/* =====================================================
+   MOUSEFIT FINAL REBUILD PATCH
+   - Hide the questionnaire after recommendations appear
+   - Keep the fit profile directly below the results
+   - Stronger but restrained emerald/lime aurora
+   - Keep circuit traces away from readable content
+===================================================== */
+html, body { min-height:100%; background-color:#020604; }
+body { position:relative; isolation:isolate; }
+/* Aurora is a fixed decorative layer behind all page content. */
+.aurora-bg {
+  position:fixed; inset:-22%; z-index:0; pointer-events:none;
+  overflow:hidden; opacity:1; filter:saturate(1.22) brightness(.92);
+}
+.aurora-bg .aurora-one {
+  opacity:.88;
+  background:linear-gradient(112deg,transparent 7%,rgba(0,255,110,.08) 23%,rgba(95,255,0,.30) 43%,rgba(0,255,190,.25) 59%,rgba(0,255,90,.06) 78%,transparent 92%);
+  animation:auroraFlowOne 15s ease-in-out infinite alternate;
+}
+.aurora-bg .aurora-two {
+  opacity:.82;
+  background:linear-gradient(105deg,transparent 5%,rgba(0,255,157,.06) 20%,rgba(0,255,119,.27) 43%,rgba(181,255,0,.22) 61%,transparent 87%);
+  animation:auroraFlowTwo 18s ease-in-out infinite alternate;
+}
+.aurora-bg .aurora-three { opacity:.72; animation:auroraFlowThree 14s ease-in-out infinite alternate; }
+.aurora-bg .aurora-core { opacity:.7; animation:corePulse 8s ease-in-out infinite; }
+@keyframes auroraFlowOne { from{transform:translate3d(-3%,-2%,0) rotate(-18deg) scale(.96)} to{transform:translate3d(5%,4%,0) rotate(-10deg) scale(1.08)} }
+@keyframes auroraFlowTwo { from{transform:translate3d(3%,-2%,0) rotate(21deg) scale(1)} to{transform:translate3d(-5%,5%,0) rotate(13deg) scale(1.1)} }
+@keyframes auroraFlowThree { from{transform:translateX(-4%) scaleX(.95)} to{transform:translateX(5%) scaleX(1.08)} }
+@keyframes corePulse { 0%,100%{transform:scale(.92);opacity:.45} 50%{transform:scale(1.1);opacity:.82} }
+.aurora-bg:before { opacity:.36; }
+/* Content sits above the aurora; text blocks have their own dark backing. */
+header, main, footer { position:relative; z-index:2; }
+.circuit-overlay { z-index:1; opacity:.48; }
+.hero>div:first-of-type, .section-head, .result-info { position:relative; z-index:3; }
+/* Make the main mouse illustration sit slightly higher. */
+.hero-art { transform:translateY(-48px); }
+.hero-art .orb { transform:translateY(-8px); }
+@media(max-width:760px) { .hero-art{transform:translateY(-25px)} }
+/* Critical: remove the entire wizard panel after results render.
+   This prevents the old active step's min-height from creating a blank tail. */
+.finder-section:has(.result-wrap.show) > .section-head,
+.finder-section:has(.result-wrap.show) > .panel { display:none !important; }
+.finder-section:has(.result-wrap.show) { padding-top:34px; padding-bottom:0 !important; margin-bottom:0 !important; min-height:0 !important; height:auto !important; }
+.result-wrap.show { display:block; margin:0 !important; padding:0 0 12px !important; min-height:0 !important; height:auto !important; }
+.result-wrap.show > .section-head { margin:0 0 22px !important; }
+.result-wrap.show .match-insights { margin:28px 0 0 !important; }
+.result-wrap.show .fit-tip { margin-bottom:0; }
+.finder-section:has(.result-wrap.show) + #guide { display:none !important; }
+footer { margin-top:0 !important; padding:20px 18px !important; }
+/* On small screens keep the profile compact without hiding its contents. */
+@media(max-width:760px) {
+  .finder-section:has(.result-wrap.show) { padding:26px 6% 0 !important; }
+  .result-wrap.show { padding-bottom:8px !important; }
+  .result-wrap.show .match-insights { margin-top:22px !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .aurora-bg span,.aurora-bg:before { animation:none !important; }
+}
 
-    button {
-      border: 1px solid #00ff91;
-      background: #00ff9118;
-      color: #00ff91;
-      padding: 15px 28px;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: .3s;
-    }
 
-    button:hover {
-      background: #00ff91;
-      color: #00150b;
-      box-shadow: 0 0 25px #00ff91;
-      transform: translateY(-3px);
-    }
 
-    .panel {
-      max-width: 850px;
-      margin: auto;
-      padding: 40px;
-      background: #101a16e8;
-      border: 1px solid #00ff9145;
-      border-radius: 20px;
-      box-shadow: 0 0 35px #00ff9110;
-    }
+/* =====================================================
+   NEON SPARKLE UPGRADE + RELIABLE HOME NAVIGATION
+===================================================== */
+:root { --neon-lime:#c8ff00; --neon-mint:#00f5b8; --neon-green:#39ff78; }
+/* A soft animated glow layer makes the existing aurora feel brighter. */
+body:after {
+  content:""; position:fixed; inset:-15%; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% 22%, rgba(57,255,120,.13), transparent 30%),
+    radial-gradient(ellipse at 82% 30%, rgba(0,245,184,.12), transparent 32%),
+    radial-gradient(ellipse at 50% 88%, rgba(200,255,0,.09), transparent 34%);
+  filter:blur(48px); opacity:.85;
+  animation:neonBreath 9s ease-in-out infinite alternate;
+}
+@keyframes neonBreath {
+  0% { transform:translate3d(-2%,-1%,0) scale(.98); opacity:.55; }
+  50% { transform:translate3d(2%,2%,0) scale(1.04); opacity:1; }
+  100% { transform:translate3d(-1%,3%,0) scale(1.08); opacity:.72; }
+}
+/* Glowing logo and nav hover state. */
+.logo span { animation:logoGlow 2.8s ease-in-out infinite alternate; }
+@keyframes logoGlow {
+  from { text-shadow:0 0 7px #c8ff00,0 0 16px #9dff0080; }
+  to { text-shadow:0 0 12px #c8ff00,0 0 28px #9dff00,0 0 42px #00f5b855; }
+}
+.nav button, .logo, .btn, .choice, .grip-card, .arrow { transition:color .25s,border-color .25s,background .25s,box-shadow .25s,transform .25s; }
+.nav button:hover { text-shadow:0 0 12px #c8ff00,0 0 24px #00f5b8aa; }
+/* Main call-to-action gets a subtle moving highlight. */
+.btn.primary { position:relative; overflow:hidden; box-shadow:0 0 14px #c8ff0077,0 0 34px #9dff0044,0 0 58px #00f5b822; }
+.btn.primary:before {
+  content:""; position:absolute; top:-80%; left:-55%; width:38%; height:260%;
+  transform:rotate(24deg); background:linear-gradient(90deg,transparent,#ffffff75,transparent);
+  animation:buttonShimmer 4.8s ease-in-out infinite; pointer-events:none;
+}
+@keyframes buttonShimmer { 0%,55%{left:-60%;opacity:0} 65%{opacity:.8} 100%{left:130%;opacity:0} }
+.btn.primary:hover { box-shadow:0 0 20px #c8ff00aa,0 0 48px #00f5b866,0 0 70px #9dff0044; }
+/* The mouse orb and orbit sparkle gently without competing with text. */
+.orb { box-shadow:0 0 34px #c8ff0055,0 0 105px #00f5b844,inset 0 0 65px #c8ff0033; animation:float 5s ease-in-out infinite,orbPulse 3.8s ease-in-out infinite alternate; }
+@keyframes orbPulse { from{filter:brightness(.94)} to{filter:brightness(1.2)} }
+.orbit { box-shadow:0 0 26px #c8ff0030,0 0 54px #00f5b81c,inset 0 0 25px #c8ff001c; }
+.orbit:after { animation:orbitSpark 2.2s ease-in-out infinite alternate; }
+@keyframes orbitSpark { from{opacity:.45;transform:scale(.75)} to{opacity:1;transform:scale(1.35);box-shadow:0 0 10px #c8ff00,0 0 28px #00f5b8} }
+/* Cards and result panels gain a clearer neon edge on hover. */
+.panel:hover,.result-card:hover { border-color:#c8ff0080; box-shadow:0 0 24px #c8ff0025,0 0 55px #00f5b814,0 25px 80px #0008; }
+.choice:hover,.grip-card:hover,.about-card:hover,.insight-card:hover { box-shadow:0 0 18px #c8ff0038,0 0 34px #00f5b81c; }
+.result-card { box-shadow:0 0 28px #c8ff0028,0 0 65px #00f5b820, inset 0 0 35px #c8ff0008; }
+.result-visual { text-shadow:0 0 22px #c8ff00,0 0 46px #00f5b8; }
+/* A small neon underline makes section titles feel more intentional. */
+.section-head h2:after { content:""; display:block; width:54px; height:2px; margin:15px auto 0; border-radius:9px; background:linear-gradient(90deg,#c8ff00,#00f5b8); box-shadow:0 0 12px #c8ff00,0 0 22px #00f5b8; }
+/* Stable stacking: decorative glow remains behind every interactive area. */
+body:after { z-index:0; }
+header, main, footer { position:relative; z-index:2; }
+.circuit-overlay,.aurora-bg { pointer-events:none; }
+#home { scroll-margin-top:76px; }
+@media(max-width:760px) { #home{scroll-margin-top:65px} }
+@media(prefers-reduced-motion:reduce) {
+  body:after,.logo span,.btn.primary:before,.orb,.orbit:after { animation:none !important; }
+}
 
-    .hidden {
-      display: none !important;
-    }
-
-    h2 {
-      color: #00ff91;
-      font-size: 35px;
-      margin-bottom: 20px;
-    }
-
-    .description {
-      color: #a9c6b6;
-      line-height: 1.8;
-      margin-bottom: 30px;
-    }
-
-    .question {
-      margin: 25px 0;
-    }
-
-    .question label {
-      display: block;
-      margin-bottom: 12px;
-      color: #e5fff0;
-      font-weight: bold;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 14px;
-      background: #07100c;
-      color: white;
-      border: 1px solid #00ff9155;
-      border-radius: 8px;
-      font-size: 16px;
-    }
-
-    select:focus, input:focus {
-      outline: none;
-      border-color: #00ff91;
-      box-shadow: 0 0 12px #00ff9140;
-    }
-
-    .actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 30px;
-    }
-
-    .result-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 18px;
-      margin: 30px 0;
-    }
-
-    .mouse-card {
-      padding: 25px;
-      border: 1px solid #00ff9155;
-      border-radius: 15px;
-      background: #07100c;
-      transition: .3s;
-    }
-
-    .mouse-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 0 25px #00ff9125;
-    }
-
-    .mouse-card h3 {
-      color: #00ff91;
-      margin-bottom: 15px;
-    }
-
-    .mouse-card p {
-      color: #b7cfc0;
-      line-height: 1.8;
-    }
-
-    .analysis {
-      margin-top: 25px;
-      padding: 25px;
-      border-left: 3px solid #00ff91;
-      background: #00ff910d;
-      border-radius: 8px;
-      line-height: 1.9;
-    }
-
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-    }
-
-    .guide-card {
-      padding: 25px;
-      background: #101a16;
-      border: 1px solid #00ff9145;
-      border-radius: 15px;
-      line-height: 1.8;
-    }
-
-    .guide-card h3 {
-      color: #00ff91;
-      margin-bottom: 12px;
-    }
-
-    footer {
-      padding: 40px 8%;
-      text-align: center;
-      color: #799889;
-      border-top: 1px solid #00ff9130;
-      background: #030705;
-    }
-
-    @media(max-width: 650px) {
-      header {
-        padding: 18px 5%;
-      }
-
-      nav {
-        gap: 12px;
-        font-size: 13px;
-      }
-
-      section {
-        padding: 110px 5%;
-      }
-
-      .panel {
-        padding: 25px 18px;
-      }
-    }
-  </style>
+</style>
 </head>
-
 <body>
-
-<header>
-  <div class="logo" onclick="goHome()">MouseFit</div>
-  <nav>
-    <a onclick="goHome()">HOME</a>
-    <a onclick="showAbout()">ABOUT</a>
-    <a onclick="showGrip()">GRIP GUIDE</a>
-  </nav>
-</header>
-
-<section class="hero" id="home">
-  <h1>FIND YOUR<br>PERFECT MOUSE.</h1>
-  <p>
-    손 크기부터 그립 방식까지.<br>
-    나에게 가장 잘 맞는 게이밍 마우스를 찾아보세요.
-  </p>
-  <button onclick="startQuiz()">맞춤 추천 시작하기</button>
-  <br><br>
-  <button onclick="showGrip()">그립 방식 알아보기</button>
+<header><button class="logo" type="button" onclick="goHome()" aria-label="MouseFit 홈으로 이동" title="홈으로 이동">MOUSE<span>FIT</span></button><nav class="nav"><button class="home-btn" onclick="goHome()">⌂ HOME</button><button onclick="openSection('finder')">맞춤 추천</button><button onclick="openSection('guide')">그립 가이드</button></nav></header>
+<main>
+<svg class="circuit-overlay" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs>
+  <linearGradient id="circuitGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#baff00" stop-opacity=".05"/><stop offset=".55" stop-color="#a8ff18" stop-opacity=".42"/><stop offset="1" stop-color="#00d98b" stop-opacity=".08"/></linearGradient>
+  <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <g class="circuit-traces" fill="none" stroke="url(#circuitGlow)" stroke-width="1.35" filter="url(#softGlow)">
+  <path d="M0 180H115L155 220H270V300H355L395 340H470"/><path d="M0 225H80L125 270H215V355H315"/>
+  <path d="M1440 145H1320L1275 190H1170V275H1080L1040 315H970"/><path d="M1440 205H1360L1315 250H1235V335H1150"/>
+  <path d="M0 720H130L175 675H275V600H365L405 560H485"/><path d="M1440 735H1320L1275 690H1175V615H1085L1045 575H960"/>
+  <path d="M180 1000V875L225 830V755H305V700"/><path d="M1260 1000V875L1215 830V755H1135V700"/>
+  <path d="M560 0V75L600 115V165H680"/><path d="M880 0V75L840 115V165H760"/>
+ </g>
+ <g class="circuit-secondary" fill="none" stroke="#baff00" stroke-width="1" opacity=".5">
+  <path d="M0 125H65L95 155H180V190H225 M0 285H45L75 315H155V390H235"/>
+  <path d="M1440 95H1370L1340 125H1260V170H1200 M1440 285H1390L1350 325H1290V395H1210"/>
+  <path d="M0 820H70L110 780H190V735H250 M1440 850H1360L1320 810H1240V755H1180"/>
+  <path d="M430 0V45L465 80V125H520 M1010 0V55L975 90V135H920"/>
+  <path d="M350 1000V930H395V885H455 M1090 1000V930H1045V885H985"/>
+ </g>
+ <g class="circuit-dashes" fill="none" stroke="#d7ff00" stroke-width="2.2" stroke-linecap="round">
+  <path d="M0 180H115L155 220H270V300H355L395 340H470 M1440 145H1320L1275 190H1170V275H1080L1040 315H970"/>
+  <path d="M0 720H130L175 675H275V600H365L405 560H485 M1440 735H1320L1275 690H1175V615H1085L1045 575H960"/>
+ </g>
+ <g class="circuit-nodes" fill="#d7ff00" filter="url(#softGlow)">
+  <circle cx="115" cy="180" r="3.5"/><circle cx="270" cy="300" r="4"/><circle cx="395" cy="340" r="3"/>
+  <circle cx="1320" cy="145" r="3.5"/><circle cx="1170" cy="275" r="4"/><circle cx="1040" cy="315" r="3"/>
+  <circle cx="130" cy="720" r="3.5"/><circle cx="275" cy="600" r="4"/><circle cx="405" cy="560" r="3"/>
+  <circle cx="1320" cy="735" r="3.5"/><circle cx="1175" cy="615" r="4"/><circle cx="1045" cy="575" r="3"/>
+ </g>
+ <g class="circuit-rings" fill="none" stroke="#00e6a0" stroke-width="1.4">
+  <circle cx="270" cy="300" r="12"/><circle cx="1170" cy="275" r="12"/><circle cx="275" cy="600" r="12"/><circle cx="1175" cy="615" r="12"/>
+  <rect x="520" y="205" width="42" height="42" rx="5"/><rect x="878" y="700" width="42" height="42" rx="5"/>
+  <path d="M530 205v-12m10 12v-12m10 12v-12m10 12v-12M530 247v12m10-12v12m10-12v12m10-12v12"/>
+ </g>
+ <g class="circuit-pulses" fill="#c8ff00" filter="url(#softGlow)">
+  <circle cx="270" cy="300" r="3"/><circle cx="215" cy="355" r="2.5"/><circle cx="1170" cy="275" r="3"/><circle cx="1235" cy="335" r="2.5"/>
+  <circle cx="275" cy="600" r="3"/><circle cx="1175" cy="615" r="3"/><circle cx="305" cy="700" r="2.5"/><circle cx="1135" cy="700" r="2.5"/>
+ </g>
+</svg>
+<div class="aurora-bg" aria-hidden="true"><span class="aurora-one"></span><span class="aurora-two"></span><span class="aurora-three"></span><span class="aurora-core"></span></div>
+<section id="home" class="hero"><div class="neon-grid-floor"></div>
+ <div><div class="eyebrow">FIND YOUR PERFECT FIT</div><h1>마우스도<br><em>내 손에 맞게.</em></h1><p>손 크기와 그립 방식, 사용 목적을 분석해 나에게 잘 맞는 마우스를 찾아보세요. 몇 가지 질문에 답하면 맞춤 추천을 시작합니다.</p><div class="actions"><button class="btn primary" onclick="openSection('finder')">맞춤 추천 시작하기 ↗</button><button class="btn secondary" onclick="openSection('guide')">그립 방식 알아보기</button></div></div>
+ <div class="hero-art"><div class="orbit"></div><div class="orb"><div class="mouse-shape">🖱️</div></div></div>
 </section>
 
-<section id="quiz" class="hidden">
-  <div class="panel">
-    <h2>MouseFit 추천 테스트</h2>
-    <p class="description">
-      아래 정보를 입력하면 사용 환경에 맞는 마우스를 추천해 드립니다.
-    </p>
-
-    <div class="question">
-      <label>손 길이 (cm)</label>
-      <input type="number" id="handLength" placeholder="예: 18">
-    </div>
-
-    <div class="question">
-      <label>손 너비 (cm)</label>
-      <input type="number" id="handWidth" placeholder="예: 9">
-    </div>
-
-    <div class="question">
-      <label>그립 방식</label>
-      <select id="grip">
-        <option value="팜그립">팜그립</option>
-        <option value="클로그립">클로그립</option>
-        <option value="핑거팁">핑거팁</option>
-      </select>
-    </div>
-
-    <div class="question">
-      <label>주요 사용 목적</label>
-      <select id="purpose">
-        <option value="FPS">FPS 게임</option>
-        <option value="업무">업무 및 일상</option>
-        <option value="올라운드">게임 및 일상</option>
-      </select>
-    </div>
-
-    <div class="question">
-      <label>예산</label>
-      <select id="budget">
-        <option value="50000">5만 원 이하</option>
-        <option value="100000">5~10만 원</option>
-        <option value="150000">10~15만 원</option>
-        <option value="200000">15만 원 이상</option>
-      </select>
-    </div>
-
-    <div class="question">
-      <label>선호하는 마우스 무게</label>
-      <select id="weight">
-        <option value="light">가벼운 마우스</option>
-        <option value="medium">보통 무게</option>
-        <option value="heavy">무게감 있는 마우스</option>
-      </select>
-    </div>
-
-    <div class="actions">
-      <button onclick="recommend()">결과 확인하기</button>
-      <button onclick="goHome()">홈으로</button>
-    </div>
+<section id="about" class="about-section">
+ <div class="about-inner">
+  <div class="section-head"><div class="eyebrow">ABOUT MOUSEFIT</div><h2>좋은 마우스는 <em>내 손에 맞는 것</em>부터.</h2><p>MouseFit은 복잡한 제품 스펙 대신, 실제 사용하는 손과 플레이 스타일을 기준으로 마우스를 찾도록 도와주는 맞춤 가이드입니다.</p></div>
+  <div class="about-grid">
+   <article class="about-card"><span class="about-number">01</span><div class="about-icon">⌁</div><h3>손 크기 분석</h3><p>손 길이와 너비를 바탕으로 부담 없이 잡을 수 있는 크기와 형태를 살펴봅니다.</p></article>
+   <article class="about-card"><span class="about-number">02</span><div class="about-icon">◎</div><h3>그립 스타일</h3><p>팜·클로·핑거팁 그립에 따라 편안한 쉘 형태와 지지감을 고려합니다.</p></article>
+   <article class="about-card"><span class="about-number">03</span><div class="about-icon">✦</div><h3>사용 목적 맞춤</h3><p>FPS 게임부터 업무와 일상까지, 예산과 선호 무게를 함께 반영합니다.</p></article>
   </div>
+  <div class="about-cta"><div><strong>내 손에 맞는 마우스, 지금 찾아보세요.</strong><p>몇 가지 질문으로 나에게 어울리는 선택지를 확인할 수 있어요.</p></div><button class="btn primary" onclick="openSection('finder')">맞춤 추천 시작하기 ↗</button></div>
+ </div>
 </section>
-
-<section id="results" class="hidden">
-  <div class="panel">
-    <h2>당신을 위한 추천 마우스</h2>
-    <p class="description">입력한 정보를 바탕으로 구성한 예시 추천 결과입니다.</p>
-
-    <div class="result-grid" id="resultGrid"></div>
-
-    <div class="analysis">
-      <h3>내 선택 기준 분석</h3>
-      <p id="analysisText"></p>
-    </div>
-
-    <div class="analysis">
-      <h3>구매 전 체크 포인트</h3>
-      <p>
-        실제 구매 전에는 마우스의 크기와 무게, 센서, 무선 연결 방식,
-        반품 가능 여부를 확인해 보세요. 아래 추천은 예시 모델이며
-        실제 제품 판매 정보와는 다를 수 있습니다.
-      </p>
-    </div>
-
-    <div class="actions">
-      <button onclick="restart()">다시 추천받기</button>
-      <button onclick="goHome()">홈으로</button>
-    </div>
+<section id="finder" class="section finder-section hidden-section">
+ <div class="section-head"><div class="eyebrow">PERSONAL MOUSE FINDER</div><h2>나에게 맞는 마우스 찾기</h2><p>한 번에 하나씩 답하면 다음 질문이 나타납니다.</p></div>
+ <div class="panel">
+  <div class="progress-top"><span id="stepLabel">STEP 1 / 6</span><span id="stepPercent">17%</span></div><div class="progress"><span id="progressBar"></span></div>
+  <form id="recommendForm">
+   <div class="step active" data-step="0"><h3>손 길이는 얼마인가요?</h3><p class="hint">손바닥 아래쪽 손목 주름부터 가운데 손가락 끝까지 측정해 주세요.</p><div class="field"><label for="handLength">손 길이</label><input id="handLength" type="number" min="12" max="24" step=".1" placeholder="예: 18.5" required><div class="unit">단위: cm · 보통 성인 기준 약 16~20cm</div></div></div>
+   <div class="step" data-step="1"><h3>손 너비는 얼마인가요?</h3><p class="hint">엄지를 제외하고 손바닥에서 가장 넓은 부분을 측정해 주세요.</p><div class="field"><label for="handWidth">손 너비</label><input id="handWidth" type="number" min="6" max="12" step=".1" placeholder="예: 8.5" required><div class="unit">단위: cm</div></div></div>
+   <div class="step" data-step="2"><h3>주로 어떤 그립을 사용하나요?</h3><p class="hint">아래 카드를 눌러 선택하세요. 선택하면 특징과 장단점도 확인할 수 있어요.</p><div class="choice-grid">
+    <button type="button" class="choice" data-grip="palm"><strong>팜 그립</strong><small>손바닥 전체를 마우스에 밀착</small></button>
+    <button type="button" class="choice" data-grip="claw"><strong>클로 그립</strong><small>손가락을 세워 발톱처럼 잡기</small></button>
+    <button type="button" class="choice" data-grip="fingertip"><strong>핑거팁 그립</strong><small>손끝으로만 가볍게 조작</small></button>
+   </div><div class="grip-detail" id="gripDetail">그립 카드를 선택하면 자세한 설명이 여기에 표시됩니다.</div></div>
+   <div class="step" data-step="3"><h3>마우스를 주로 어디에 사용하나요?</h3><p class="hint">가장 많이 사용하는 목적을 선택해 주세요.</p><div class="choice-grid">
+    <button type="button" class="choice" data-purpose="fps"><strong>FPS / 게임</strong><small>빠른 반응과 정밀한 조작</small></button>
+    <button type="button" class="choice" data-purpose="work"><strong>업무 / 작업</strong><small>장시간 사용과 편안함</small></button>
+    <button type="button" class="choice" data-purpose="all"><strong>게임 + 일상</strong><small>다양한 상황에서 균형 있게</small></button>
+   </div></div>
+   <div class="step" data-step="4"><h3>예산은 어느 정도인가요?</h3><p class="hint">구매할 때 생각하는 예산 범위를 선택해 주세요.</p><div class="field"><label for="budget">예산</label><select id="budget"><option value="50000">5만 원 이하</option><option value="100000" selected>5만~10만 원</option><option value="150000">10만~15만 원</option><option value="999999">15만 원 이상</option></select></div></div>
+   <div class="step" data-step="5"><h3>마우스 무게는 어떤 게 좋나요?</h3><p class="hint">선호하는 무게를 선택하면 추천에 반영할게요.</p><div class="choice-grid">
+    <button type="button" class="choice" data-weight="light"><strong>가벼운 편</strong><small>빠른 움직임, 손목 부담 감소</small></button>
+    <button type="button" class="choice" data-weight="balanced"><strong>적당한 무게</strong><small>안정감과 움직임의 균형</small></button>
+    <button type="button" class="choice" data-weight="heavy"><strong>묵직한 편</strong><small>안정적인 움직임 선호</small></button>
+   </div></div>
+   <div class="step-actions"><button type="button" class="btn secondary" id="prevBtn" onclick="changeStep(-1)" disabled>← 이전</button><button type="button" class="btn primary" id="nextBtn" onclick="changeStep(1)" disabled>다음 단계 →</button></div>
+  </form>
+ </div>
+ <div class="result-wrap" id="results"><div class="section-head" style="margin:55px 0 25px"><div class="eyebrow">YOUR MATCH</div><h2>당신을 위한 추천 마우스</h2><p>추천 결과를 한 개씩 넘겨보세요.</p></div><div class="result-top"><h2>추천 결과</h2><span class="result-count" id="resultCount">01 / 03</span></div><div id="products"></div><div class="carousel-controls"><button class="arrow" aria-label="이전 제품" onclick="moveResult(-1)">‹</button><div class="dots" id="dots"></div><button class="arrow" aria-label="다음 제품" onclick="moveResult(1)">›</button></div><div style="text-align:center"><button class="btn secondary" onclick="restart()">처음부터 다시 하기 ↻</button></div>
+ <section class="match-insights" aria-label="맞춤 분석 요약">
+  <div class="insight-heading"><span class="eyebrow">YOUR FIT PROFILE</span><h3>내 선택 기준 분석</h3><p>입력한 정보를 바탕으로 이번 추천에 반영된 기준을 정리했어요.</p></div>
+  <div class="insight-grid">
+   <article class="insight-card"><span class="insight-icon">⌖</span><small>HAND SIZE</small><strong id="summaryHand">-</strong><p>손 크기에 맞는 크기와 쉘 형태를 고려했어요.</p></article>
+   <article class="insight-card"><span class="insight-icon">✣</span><small>GRIP STYLE</small><strong id="summaryGrip">-</strong><p>평소 잡는 방식에 어울리는 형태를 반영했어요.</p></article>
+   <article class="insight-card"><span class="insight-icon">◈</span><small>USAGE</small><strong id="summaryPurpose">-</strong><p>주 사용 환경에 맞춰 추천 점수를 계산했어요.</p></article>
+   <article class="insight-card"><span class="insight-icon">＄</span><small>BUDGET</small><strong id="summaryBudget">-</strong><p>선택한 예산 범위 안의 제품에 가점을 줬어요.</p></article>
   </div>
+  <div class="fit-tip"><span class="tip-mark">✦</span><div><strong>구매 전 체크 포인트</strong><p id="fitTip">추천 결과는 참고용이에요. 실제 구매 전에는 마우스의 길이·너비·높이와 반품 조건도 확인해 보세요.</p></div></div>
+ </section></div>
 </section>
-
-<section id="grip" class="hidden">
-  <div class="panel">
-    <h2>그립 방식 알아보기</h2>
-    <p class="description">자신의 마우스 잡는 습관을 확인해 보세요.</p>
-
-    <div class="guide-grid">
-      <div class="guide-card">
-        <h3>PALM GRIP</h3>
-        손바닥 전체를 마우스에 밀착하는 방식입니다.
-        안정감이 좋고 장시간 사용에 편리합니다.
-      </div>
-
-      <div class="guide-card">
-        <h3>CLAW GRIP</h3>
-        손가락을 갈고리처럼 세워 잡는 방식입니다.
-        클릭 반응과 컨트롤의 균형을 잡기 좋습니다.
-      </div>
-
-      <div class="guide-card">
-        <h3>FINGERTIP GRIP</h3>
-        손가락 끝으로 마우스를 조작하는 방식입니다.
-        빠르고 섬세한 움직임에 유리합니다.
-      </div>
-    </div>
-
-    <div class="actions">
-      <button onclick="startQuiz()">맞춤 추천 시작하기</button>
-      <button onclick="goHome()">홈으로</button>
-    </div>
-  </div>
+<section id="guide" class="section hidden-section">
+ <div class="section-head"><div class="eyebrow">GRIP STYLE GUIDE</div><h2>내 손은 어떻게 마우스를 잡을까?</h2><p>각 그립 카드를 눌러 자세한 특징과 추천 포인트를 확인해 보세요.</p></div>
+ <div class="grip-guide">
+  <article class="grip-card" onclick="toggleGrip(this)"><div class="grip-icon">🖐️</div><h3>팜 그립</h3><p>손바닥과 손가락을 마우스에 넓게 붙이는 방식</p><p class="grip-extra">손 전체가 마우스를 감싸 안정감이 좋고 장시간 사용에 편안할 수 있어요. 손바닥을 잘 받쳐주는 등 높이가 있는 마우스가 잘 맞는 편입니다. 단, 손가락만으로 빠르게 움직이는 조작은 상대적으로 불리할 수 있어요.</p></article>
+  <article class="grip-card" onclick="toggleGrip(this)"><div class="grip-icon">🤏</div><h3>클로 그립</h3><p>손바닥 뒤쪽은 닿고 손가락은 구부려 잡는 방식</p><p class="grip-extra">손바닥 뒤쪽으로 지지하면서 손가락을 세워 빠른 클릭과 미세 조작을 하기 좋아요. 중간 정도 길이와 적당한 등 높이의 마우스를 선호하는 경우가 많습니다. 처음에는 손가락에 힘이 들어갈 수 있어요.</p></article>
+  <article class="grip-card" onclick="toggleGrip(this)"><div class="grip-icon">👆</div><h3>핑거팁 그립</h3><p>손바닥을 거의 대지 않고 손끝으로 조작하는 방식</p><p class="grip-extra">손끝으로 마우스를 움직여 작은 움직임을 빠르게 만들기 좋고 손목을 덜 고정하는 편이에요. 작고 가벼운 마우스가 잘 맞을 수 있습니다. 손바닥 지지가 적어 장시간 사용 시 피로감을 느낄 수 있어요.</p></article>
+ </div>
 </section>
-
-<section id="about" class="hidden">
-  <div class="panel">
-    <h2>ABOUT MOUSEFIT</h2>
-    <p class="description">
-      MouseFit은 손 크기, 그립 방식, 사용 목적과 예산을 바탕으로
-      자신에게 적합한 마우스를 찾아볼 수 있도록 만든 프로젝트입니다.
-      단순히 인기 제품을 추천하는 것이 아니라 사용자의 조건을
-      고려한 선택을 돕는 것을 목표로 합니다.
-    </p>
-    <button onclick="goHome()">홈으로</button>
-  </div>
-</section>
-
-<footer>
-  <p>© 2026 MouseFit. Find Your Perfect Mouse.</p>
-  <p>본 사이트의 추천 모델은 테스트용 예시 데이터입니다.</p>
-</footer>
-
+</main>
+<footer>© 2026 MOUSEFIT · 추천 제품과 스펙은 데모용 예시 데이터입니다.</footer>
 <script>
-  function hideAll() {
-    ["quiz", "results", "grip", "about"].forEach(id => {
-      document.getElementById(id).classList.add("hidden");
-    });
-  }
+  const gripInfo={
+ palm:"팜 그립은 손바닥과 손가락이 마우스에 넓게 닿는 방식입니다. 안정감과 편안함을 중시한다면 등 높이가 충분한 마우스를 살펴보세요.",
+ claw:"클로 그립은 손가락을 구부려 세우고 손바닥 뒤쪽으로 지지하는 방식입니다. 클릭 반응과 조작의 균형을 원한다면 중간 크기의 마우스를 살펴보세요.",
+ fingertip:"핑거팁 그립은 손바닥을 거의 대지 않고 손끝으로 조작하는 방식입니다. 작고 가벼운 마우스가 움직임에 유리할 수 있습니다."
+};
+let currentStep=0, answers={grip:"",purpose:"",weight:""}, resultList=[], resultIndex=0;
+function openSection(id){document.querySelectorAll(".hidden-section").forEach(section=>section.classList.remove("show"));const el=document.getElementById(id);if(!el)return;el.classList.add("show");setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),40)}
+function goHome(){
+  // Close every secondary view and clear any previously displayed recommendation.
+  document.querySelectorAll(".hidden-section").forEach(section=>section.classList.remove("show"));
+  const finder=document.getElementById("finder");
+  const results=document.getElementById("results");
+  if(finder) finder.classList.remove("has-results");
+  if(results) results.classList.remove("show");
+  // Reset the questionnaire so opening it again always starts at step one.
+  if(typeof restart === "function") restart(false);
+  const home=document.getElementById("home");
+  if(home) home.scrollIntoView({behavior:"smooth",block:"start"});
+  else window.scrollTo({top:0,behavior:"smooth"});
+}
+function toggleGrip(card){card.classList.toggle("open")}
+function updateProgress(){document.getElementById("stepLabel").textContent=`STEP ${currentStep+1} / 6`;document.getElementById("stepPercent").textContent=`${Math.round((currentStep+1)/6*100)}%`;document.getElementById("progressBar").style.width=((currentStep+1)/6*100)+"%";document.querySelectorAll(".step").forEach((s,i)=>s.classList.toggle("active",i===currentStep));document.getElementById("prevBtn").disabled=currentStep===0;document.getElementById("nextBtn").textContent=currentStep===5?"내 마우스 추천받기 ✨":"다음 단계 →";document.getElementById("nextBtn").disabled=!isStepValid()}
+function isStepValid(){if(currentStep===0)return !!document.getElementById("handLength").value;if(currentStep===1)return !!document.getElementById("handWidth").value;if(currentStep===2)return !!answers.grip;if(currentStep===3)return !!answers.purpose;if(currentStep===4)return !!document.getElementById("budget").value;return !!answers.weight}
+function changeStep(dir){if(dir>0&&!isStepValid())return;if(currentStep===5&&dir>0){showResults();return}currentStep=Math.max(0,Math.min(5,currentStep+dir));updateProgress()}
+["handLength","handWidth","budget"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{document.getElementById("nextBtn").disabled=!isStepValid()}));
+document.querySelectorAll("[data-grip]").forEach(b=>b.addEventListener("click",()=>{answers.grip=b.dataset.grip;document.querySelectorAll("[data-grip]").forEach(x=>x.classList.toggle("selected",x===b));document.getElementById("gripDetail").textContent=gripInfo[answers.grip];document.getElementById("nextBtn").disabled=false}));
+document.querySelectorAll("[data-purpose]").forEach(b=>b.addEventListener("click",()=>{answers.purpose=b.dataset.purpose;document.querySelectorAll("[data-purpose]").forEach(x=>x.classList.toggle("selected",x===b));document.getElementById("nextBtn").disabled=false}));
+document.querySelectorAll("[data-weight]").forEach(b=>b.addEventListener("click",()=>{answers.weight=b.dataset.weight;document.querySelectorAll("[data-weight]").forEach(x=>x.classList.toggle("selected",x===b));document.getElementById("nextBtn").disabled=false}));
+const mice=[
+{name:"에어로 라이트 X",type:"초경량 무선",weight:54,size:"작은 손~보통 손",price:79000,grip:["claw","fingertip"],purpose:["fps","all"],mass:"light",desc:"가벼운 무게와 민첩한 움직임을 중시하는 사용자에게 어울리는 밸런스형 예시 모델입니다."},
+{name:"밸런스 프로 무선",type:"올라운드 무선",weight:68,size:"보통 손",price:99000,grip:["palm","claw"],purpose:["all","fps"],mass:"balanced",desc:"게임과 일상 작업을 모두 고려한 균형형 예시 모델입니다."},
+{name:"컴포트 쉘 2",type:"인체공학 유선",weight:92,size:"보통 손~큰 손",price:49000,grip:["palm"],purpose:["work","all"],mass:"heavy",desc:"손바닥을 안정적으로 받쳐주는 편안함 중심의 예시 모델입니다."},
+{name:"미니 플렉스",type:"컴팩트 무선",weight:59,size:"작은 손",price:59000,grip:["fingertip","claw"],purpose:["fps","all"],mass:"light",desc:"작은 크기와 가벼운 움직임을 원하는 사용자에게 어울리는 예시 모델입니다."},
+{name:"스테디 맥스",type:"풀사이즈 무선",weight:88,size:"큰 손",price:119000,grip:["palm"],purpose:["work","all"],mass:"heavy",desc:"손바닥 지지와 안정적인 사용감을 중시하는 예시 모델입니다."}
+];
+function calculate(){const len=+document.getElementById("handLength").value,wid=+document.getElementById("handWidth").value,budget=+document.getElementById("budget").value;return mice.map(m=>{let score=50;if(m.grip.includes(answers.grip))score+=22;if(m.purpose.includes(answers.purpose))score+=12;if((len<17&&m.size.includes("작은"))||(len>=18.5&&m.size.includes("큰"))||(len>=17&&len<18.5&&m.size.includes("보통")))score+=12;if((answers.weight==="light"&&m.mass==="light")||(answers.weight==="balanced"&&m.mass==="balanced")||(answers.weight==="heavy"&&m.mass==="heavy"))score+=10;if(m.price<=budget)score+=8;return {...m,score:Math.min(99,score)}}).sort((a,b)=>b.score-a.score).slice(0,3)}
+function showResults(){resultList=calculate();resultIndex=0;renderResult();const r=document.getElementById("results");r.classList.add("show");document.getElementById("finder").classList.add("has-results");setTimeout(()=>r.scrollIntoView({behavior:"smooth",block:"start"}),100)}
+function renderResult(){const m=resultList[resultIndex];document.getElementById("resultCount").textContent=`0${resultIndex+1} / 0${resultList.length}`;document.getElementById("products").innerHTML=`<article class="result-card"><div class="result-visual">🖱️</div><div class="result-info"><span class="tag">MATCH ${resultIndex+1} · ${m.type}</span><h3>${m.name}</h3><p>${m.desc}</p><div class="specs"><span class="spec">무게 ${m.weight}g</span><span class="spec">${m.size}</span><span class="spec">${m.price.toLocaleString("ko-KR")}원</span></div><div class="score">추천 적합도 ${m.score}%</div></div></article>`;document.getElementById("dots").innerHTML=resultList.map((_,i)=>`<button class="dot ${i===resultIndex?"active":""}" aria-label="${i+1}번 추천" onclick="goResult(${i})"></button>`).join("");updateFitSummary()} 
+function updateFitSummary(){const len=+document.getElementById("handLength").value,wid=+document.getElementById("handWidth").value,budget=+document.getElementById("budget").value;const gripNames={palm:"팜 그립",claw:"클로 그립",fingertip:"핑거팁 그립"},purposeNames={fps:"FPS / 게임",work:"업무 / 작업",all:"게임 + 일상"};document.getElementById("summaryHand").textContent=`${len} × ${wid} cm`;document.getElementById("summaryGrip").textContent=gripNames[answers.grip]||"미선택";document.getElementById("summaryPurpose").textContent=purposeNames[answers.purpose]||"미선택";document.getElementById("summaryBudget").textContent=budget>=999999?"15만 원 이상":`${budget.toLocaleString("ko-KR")}원 기준`;const tips={palm:"팜 그립은 손바닥을 받쳐주는 등 높이와 뒤쪽 곡선을 직접 확인해 보세요.",claw:"클로 그립은 손가락을 세웠을 때 버튼 위치가 자연스러운지 확인해 보세요.",fingertip:"핑거팁 그립은 마우스가 너무 길거나 무겁지 않은지 꼭 확인해 보세요."};document.getElementById("fitTip").textContent=tips[answers.grip]+" 추천 점수는 입력한 조건을 바탕으로 계산한 참고 지표이며, 실제 착용감은 개인차가 있어요."}
+function moveResult(dir){resultIndex=(resultIndex+dir+resultList.length)%resultList.length;renderResult()}
+function goResult(i){resultIndex=i;renderResult()}
+function restart(shouldScroll=true){currentStep=0;answers={grip:"",purpose:"",weight:""};document.getElementById("recommendForm").reset();document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));document.getElementById("gripDetail").textContent="그립 카드를 선택하면 자세한 설명이 여기에 표시됩니다.";document.getElementById("results").classList.remove("show");document.getElementById("finder").classList.remove("has-results");updateProgress();if(shouldScroll)document.getElementById("finder").scrollIntoView({behavior:"smooth",block:"start"})}
 
-  function goHome() {
-    hideAll();
-    document.getElementById("home").scrollIntoView();
-  }
+// Static circuit-board ambience: no floating particles or particle animation.
 
-  function startQuiz() {
-    hideAll();
-    document.getElementById("quiz").classList.remove("hidden");
-    document.getElementById("quiz").scrollIntoView();
-  }
 
-  function showGrip() {
-    hideAll();
-    document.getElementById("grip").classList.remove("hidden");
-    document.getElementById("grip").scrollIntoView();
-  }
-
-  function showAbout() {
-    hideAll();
-    document.getElementById("about").classList.remove("hidden");
-    document.getElementById("about").scrollIntoView();
-  }
-
-  function recommend() {
-    const length = Number(document.getElementById("handLength").value);
-    const width = Number(document.getElementById("handWidth").value);
-    const grip = document.getElementById("grip").value;
-    const purpose = document.getElementById("purpose").value;
-    const budget = Number(document.getElementById("budget").value);
-    const weight = document.getElementById("weight").value;
-
-    if (!length || !width || length < 10 || width < 5) {
-      alert("손 길이와 너비를 올바르게 입력해 주세요.");
-      return;
-    }
-
-    let size = length < 17 ? "소형" : length < 19.5 ? "중형" : "대형";
-    let weightText = weight === "light" ? "경량형" :
-                     weight === "medium" ? "중량형" : "무게감 있는";
-
-    let models = [
-      {
-        name: "MouseFit Air",
-        detail: "가벼운 무게와 빠른 움직임을 위한 테스트용 모델",
-        price: "약 59,000원"
-      },
-      {
-        name: "MouseFit Pro",
-        detail: "안정적인 그립과 균형 잡힌 성능을 위한 테스트용 모델",
-        price: "약 99,000원"
-      },
-      {
-        name: "MouseFit Ultra",
-        detail: "다양한 환경에서 사용할 수 있는 테스트용 모델",
-        price: "약 149,000원"
-      }
-    ];
-
-    if (budget <= 50000) {
-      models[0].price = "예산 적합 모델 예시";
-    }
-
-    document.getElementById("resultGrid").innerHTML = models.map(model => `
-      <div class="mouse-card">
-        <h3>${model.name}</h3>
-        <p>${model.detail}</p>
-        <br>
-        <p>${model.price}</p>
-      </div>
-    `).join("");
-
-    document.getElementById("analysisText").textContent =
-      `손 크기는 ${size}에 해당하며, 선택한 그립은 ${grip}입니다. ` +
-      `주요 사용 목적은 ${purpose}이고, 선호 무게는 ${weightText}입니다. ` +
-      `손 너비는 ${width}cm입니다. 이 조건들을 고려해 마우스 크기와 형태를 비교해 보세요.`;
-
-    hideAll();
-    document.getElementById("results").classList.remove("hidden");
-    document.getElementById("results").scrollIntoView();
-  }
-
-  function restart() {
-    startQuiz();
-  }
+updateProgress();
 </script>
-
 </body>
 </html>
