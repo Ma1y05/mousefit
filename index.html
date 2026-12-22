@@ -1,880 +1,1070 @@
-
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MouseFit | 나에게 맞는 마우스</title>
-
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
-
-:root {
-  --bg: #050807;
-  --panel: #0b1510;
-  --panel2: #102017;
-  --green: #c8ff00;
-  --green2: #9cff00;
-  --mint: #00ffc3;
-  --white: #f4ffe9;
-  --gray: #8b9a8d;
-  --border: rgba(200,255,0,.17);
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  position: relative;
-  isolation: isolate;
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--white);
-  font-family: 'Noto Sans KR', sans-serif;
-  overflow-x: hidden;
-}
-
-/* 네온 그리드 배경 */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  opacity: .28;
-  background-image:
-    linear-gradient(#aaff0010 1px, transparent 1px),
-    linear-gradient(90deg, #aaff0010 1px, transparent 1px);
-  background-size: 58px 58px;
-  mask-image: radial-gradient(ellipse at center, #000, transparent 78%);
-}
-
-/* 배경 빛 효과 */
-body::after {
-  content: "";
-  position: fixed;
-  width: 600px;
-  height: 600px;
-  top: -250px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(150,255,0,.10);
-  filter: blur(130px);
-  border-radius: 50%;
-  z-index: -1;
-  pointer-events: none;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button, select {
-  font: inherit;
-}
-
-/* HEADER */
-header {
-  width: 100%;
-  height: 78px;
-  padding: 0 8%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(255,255,255,.07);
-  background: rgba(5,8,7,.75);
-  backdrop-filter: blur(15px);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.logo {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: var(--green);
-  text-shadow: 0 0 15px rgba(200,255,0,.5);
-}
-
-.logo span {
-  color: white;
-}
-
-nav {
-  display: flex;
-  gap: 35px;
-  color: #aab7aa;
-  font-size: 14px;
-}
-
-nav a:hover {
-  color: var(--green);
-}
-
-/* 공통 */
-.container {
-  width: 84%;
-  max-width: 1250px;
-  margin: auto;
-}
-
-.section-title {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 30px;
-  margin-bottom: 12px;
-}
-
-.section-desc {
-  color: var(--gray);
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-/* HERO */
-.hero {
-  min-height: 620px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
-  padding: 80px 0;
-}
-
-.hero-text {
-  max-width: 620px;
-}
-
-.tag {
-  display: inline-block;
-  padding: 8px 15px;
-  border: 1px solid rgba(200,255,0,.4);
-  border-radius: 30px;
-  color: var(--green);
-  font-family: 'Orbitron', sans-serif;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 25px;
-  background: rgba(200,255,0,.06);
-}
-
-.hero h1 {
-  font-size: clamp(42px, 6vw, 76px);
-  line-height: 1.15;
-  font-weight: 800;
-  letter-spacing: -3px;
-}
-
-.hero h1 span {
-  color: var(--green);
-  text-shadow: 0 0 30px rgba(200,255,0,.25);
-}
-
-.hero p {
-  margin-top: 25px;
-  color: #9aa99b;
-  line-height: 2;
-  font-size: 15px;
-}
-
-.main-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 35px;
-  padding: 16px 30px;
-  border: none;
-  border-radius: 8px;
-  background: var(--green);
-  color: #071000;
-  font-weight: 800;
-  cursor: pointer;
-  transition: .3s;
-  box-shadow: 0 0 25px rgba(200,255,0,.18);
-}
-
-.main-btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 0 35px rgba(200,255,0,.45);
-}
-
-/* HERO 마우스 그래픽 */
-.hero-visual {
-  width: 360px;
-  height: 390px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-.orbit {
-  width: 320px;
-  height: 320px;
-  border: 1px solid rgba(200,255,0,.2);
-  border-radius: 50%;
-  position: absolute;
-  animation: rotate 18s linear infinite;
-}
-
-.orbit::before {
-  content: "";
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  background: var(--green);
-  border-radius: 50%;
-  top: 35px;
-  left: 45px;
-  box-shadow: 0 0 20px var(--green);
-}
-
-.orbit::after {
-  content: "";
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  background: var(--mint);
-  border-radius: 50%;
-  bottom: 45px;
-  right: 35px;
-  box-shadow: 0 0 15px var(--mint);
-}
-
-.orbit2 {
-  width: 250px;
-  height: 250px;
-  border: 1px dashed rgba(0,255,195,.3);
-  border-radius: 50%;
-  position: absolute;
-  animation: rotate 12s linear infinite reverse;
-}
-
-.mouse-graphic {
-  width: 125px;
-  height: 205px;
-  background: linear-gradient(145deg,#c8ff00,#6a9e00);
-  border-radius: 65px 65px 55px 55px;
-  position: relative;
-  box-shadow:
-    0 0 35px rgba(200,255,0,.35),
-    inset -12px -15px 20px rgba(0,0,0,.25);
-  animation: float 3s ease-in-out infinite;
-  transform: rotate(-12deg);
-}
-
-.mouse-graphic::before {
-  content: "";
-  position: absolute;
-  width: 2px;
-  height: 65px;
-  background: rgba(0,0,0,.45);
-  left: 50%;
-  top: 0;
-}
-
-.mouse-graphic::after {
-  content: "";
-  position: absolute;
-  width: 10px;
-  height: 25px;
-  background: #17220b;
-  border-radius: 10px;
-  left: 50%;
-  top: 28px;
-  transform: translateX(-50%);
-}
-
-.mouse-light {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: white;
-  left: 50%;
-  bottom: 35px;
-  transform: translateX(-50%);
-  box-shadow: 0 0 15px white;
-}
-
-@keyframes rotate {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes float {
-  0%,100% { transform: rotate(-12deg) translateY(0); }
-  50% { transform: rotate(-12deg) translateY(-15px); }
-}
-
-/* 정보 카드 */
-.info-strip {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 18px;
-  margin: 10px 0 100px;
-}
-
-.info-card {
-  padding: 25px;
-  background: rgba(12,25,17,.8);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  transition: .3s;
-}
-
-.info-card:hover {
-  border-color: var(--green);
-  transform: translateY(-5px);
-  box-shadow: 0 10px 35px rgba(200,255,0,.07);
-}
-
-.info-card strong {
-  display: block;
-  color: var(--green);
-  font-family: 'Orbitron', sans-serif;
-  font-size: 25px;
-  margin-bottom: 8px;
-}
-
-.info-card p {
-  color: var(--gray);
-  font-size: 13px;
-}
-
-/* 추천 영역 */
-.recommend-section {
-  padding: 80px 0 110px;
-  border-top: 1px solid rgba(255,255,255,.06);
-}
-
-.recommend-heading {
-  text-align: center;
-  margin-bottom: 50px;
-}
-
-.recommend-heading .tag {
-  margin-bottom: 15px;
-}
-
-.form-panel {
-  max-width: 850px;
-  margin: auto;
-  padding: 40px;
-  background: linear-gradient(145deg,rgba(16,32,23,.95),rgba(7,15,10,.95));
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  box-shadow: 0 0 60px rgba(0,0,0,.3);
-}
-
-.question {
-  margin-bottom: 32px;
-}
-
-.question label {
-  display: block;
-  font-weight: 700;
-  margin-bottom: 14px;
-  font-size: 16px;
-}
-
-.question label span {
-  color: var(--green);
-  margin-right: 8px;
-  font-family: 'Orbitron', sans-serif;
-}
-
-.options {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 12px;
-}
-
-.option {
-  padding: 17px 10px;
-  text-align: center;
-  color: #aab7aa;
-  background: #0a120d;
-  border: 1px solid rgba(255,255,255,.1);
-  border-radius: 9px;
-  cursor: pointer;
-  transition: .25s;
-  font-size: 13px;
-}
-
-.option:hover {
-  border-color: var(--green);
-  color: white;
-}
-
-.option.active {
-  background: rgba(200,255,0,.12);
-  color: var(--green);
-  border-color: var(--green);
-  box-shadow: 0 0 18px rgba(200,255,0,.1);
-}
-
-select {
-  width: 100%;
-  padding: 16px;
-  color: white;
-  background: #0a120d;
-  border: 1px solid rgba(255,255,255,.15);
-  border-radius: 9px;
-  outline: none;
-  cursor: pointer;
-}
-
-select:focus {
-  border-color: var(--green);
-}
-
-.submit-btn {
-  width: 100%;
-  padding: 18px;
-  background: var(--green);
-  color: #081000;
-  border: none;
-  border-radius: 9px;
-  font-weight: 800;
-  font-size: 16px;
-  cursor: pointer;
-  transition: .3s;
-  margin-top: 5px;
-}
-
-.submit-btn:hover {
-  background: #e0ff70;
-  box-shadow: 0 0 30px rgba(200,255,0,.3);
-}
-
-/* 결과 */
-.result-area {
-  max-width: 850px;
-  margin: 35px auto 0;
-  display: none;
-  animation: appear .6s ease;
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.result-card {
-  padding: 35px;
-  border: 1px solid rgba(200,255,0,.5);
-  background: linear-gradient(135deg,#142519,#08100b);
-  border-radius: 16px;
-  box-shadow: 0 0 40px rgba(200,255,0,.08);
-}
-
-.result-label {
-  color: var(--green);
-  font-family: 'Orbitron', sans-serif;
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-.result-card h3 {
-  font-size: 30px;
-  margin: 15px 0;
-}
-
-.result-card p {
-  color: #aab7aa;
-  line-height: 1.9;
-  font-size: 14px;
-}
-
-.result-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
-}
-
-.result-tags span {
-  padding: 7px 12px;
-  background: rgba(200,255,0,.1);
-  border: 1px solid rgba(200,255,0,.2);
-  border-radius: 20px;
-  color: var(--green);
-  font-size: 12px;
-}
-
-/* FOOTER */
-footer {
-  padding: 35px 8%;
-  text-align: center;
-  border-top: 1px solid rgba(255,255,255,.07);
-  color: #68766a;
-  font-size: 12px;
-  line-height: 2;
-}
-
-footer strong {
-  color: var(--green);
-  font-family: 'Orbitron', sans-serif;
-}
-
-/* 모바일 */
-@media(max-width: 800px) {
-  header {
-    padding: 0 5%;
-  }
-
-  nav {
-    gap: 15px;
-    font-size: 12px;
-  }
-
-  .container {
-    width: 90%;
-  }
-
-  .hero {
-    flex-direction: column;
-    text-align: center;
-    padding: 65px 0 40px;
-  }
-
-  .hero-visual {
-    transform: scale(.85);
-    margin-top: 10px;
-  }
-
-  .info-strip {
-    grid-template-columns: 1fr;
-    margin-bottom: 60px;
-  }
-
-  .form-panel {
-    padding: 25px 18px;
-  }
-
-  .options {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .section-title {
-    font-size: 24px;
-  }
-}
-
-@media(max-width: 450px) {
-  .logo {
-    font-size: 20px;
-  }
-
-  nav {
-    gap: 10px;
-    font-size: 11px;
-  }
-
-  .hero h1 {
-    font-size: 43px;
-  }
-
-  .hero-visual {
-    transform: scale(.75);
-    margin: -20px 0;
-  }
-}
-</style>
+:root{--bg:#050807;--panel:#0b1510;--panel2:#102017;--green:#c8ff00;--green2:#9dff00;--text:#f4ffe9;--muted:#a3b39f;--line:#29442a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 12%,#193b19 0%,transparent 32%),radial-gradient(ellipse at 85% 38%,#102c22 0%,transparent 34%),var(--bg);color:var(--text);font-family:Inter,Pretendard,"Noto Sans KR",Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid #c8ff0028;position:sticky;top:0;background:#050807eF;backdrop-filter:blur(18px);z-index:10;box-shadow:0 5px 30px #9dff0009}
+.logo{font-size:22px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--green);text-shadow:0 0 8px #c8ff00,0 0 22px #9dff00aa}.nav{display:flex;gap:24px}.nav button{background:none;border:0;color:var(--muted);font-size:14px}.nav button:hover{color:var(--green)}
+.nav button.home-btn{color:var(--green);font-weight:800;text-shadow:0 0 12px #c8ff0088}.nav button.home-btn:hover{transform:translateY(-2px);text-shadow:0 0 18px #c8ff00}
+main{overflow:hidden}.hero{min-height:calc(100vh - 76px);padding:90px 8% 80px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px;max-width:1400px;margin:auto}
+.eyebrow{color:var(--green);font-size:12px;letter-spacing:3px;font-weight:800;text-shadow:0 0 12px #c8ff0077}.hero h1{font-size:clamp(44px,6vw,78px);line-height:1.06;letter-spacing:-4px;margin:20px 0}.hero h1 em{font-style:normal;color:var(--green)}.hero p{color:var(--muted);line-height:1.8;max-width:490px;font-size:16px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{border:1px solid var(--line);padding:15px 22px;border-radius:12px;font-weight:800;transition:.25s transform,.25s background,.25s box-shadow}.btn:hover{transform:translateY(-3px)}.primary{background:var(--green);color:#10160c;border-color:var(--green);box-shadow:0 0 12px #c8ff0066,0 0 32px #9dff0033,0 8px 30px #b6ff5c22}.primary:hover{background:#c9ff85;box-shadow:0 0 18px #c8ff0099,0 0 45px #9dff0055}.secondary{background:#ffffff08;color:var(--text)}.secondary:hover{border-color:var(--green);color:var(--green)}
+.hero-art{min-height:420px;display:grid;place-items:center;position:relative}.orb{width:min(36vw,390px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#527a20,#1b321b 48%,#07100b 76%);border:1px solid #c8ff0088;box-shadow:0 0 28px #c8ff0033,0 0 100px #9dff0030,inset 0 0 60px #c8ff0022;display:grid;place-items:center;animation:float 5s ease-in-out infinite}.mouse-shape{font-size:clamp(120px,18vw,220px);filter:drop-shadow(0 18px 20px #0009);transform:rotate(-25deg);animation:tilt 6s ease-in-out infinite}.orbit{position:absolute;width:min(44vw,480px);aspect-ratio:1;border:1px solid #c8ff0055;border-radius:50%;box-shadow:0 0 22px #c8ff001c,inset 0 0 22px #c8ff0012;animation:spin 22s linear infinite}.orbit:after{content:"";position:absolute;top:8%;left:18%;width:9px;height:9px;background:var(--green);border-radius:50%;box-shadow:0 0 20px var(--green)}
+@keyframes float{50%{transform:translateY(-15px)}}@keyframes tilt{50%{transform:rotate(-17deg) translateY(-8px)}}@keyframes spin{to{transform:rotate(360deg)}}
+.section{padding:90px 8%;max-width:1150px;margin:auto}.section-head{text-align:center;margin-bottom:38px}.section-head h2{font-size:clamp(30px,4vw,46px);letter-spacing:-2px;margin:12px 0}.section-head p{color:var(--muted);line-height:1.7}
+.panel{background:linear-gradient(145deg,#101d13ee,#07100bee);border:1px solid #8dff0044;border-radius:24px;padding:clamp(20px,4vw,42px);box-shadow:0 0 0 1px #c8ff000d,0 0 35px #8dff0015,0 25px 80px #0008;position:relative;overflow:hidden}.panel:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#c8ff0008 48%,transparent 72%)}
+.hidden-section{display:none}.hidden-section.show{display:block;animation:sectionIn .65s cubic-bezier(.2,.8,.2,1) both}@keyframes sectionIn{from{opacity:0;transform:translateY(28px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.progress-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:12px}.progress{height:6px;background:#273229;border-radius:20px;overflow:hidden;margin-bottom:30px}.progress span{display:block;height:100%;width:16.666%;background:var(--green);border-radius:20px;transition:width .5s ease}
+.step{display:none;min-height:310px;animation:stepIn .45s ease both}.step.active{display:block}@keyframes stepIn{from{opacity:0;transform:translateX(25px)}to{opacity:1;transform:translateX(0)}}
+.step h3{font-size:27px;margin:5px 0 10px}.hint{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 25px}
+.field{max-width:540px}.field label{display:block;font-size:14px;color:#dbe5dc;margin:15px 0 9px}.field input,.field select{width:100%;padding:16px 15px;background:#080e0a;border:1px solid #344338;border-radius:11px;color:white;outline:none;transition:.2s}.field input:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #b6ff5c18}.unit{color:var(--muted);font-size:12px;margin-top:8px}
+.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.choice{background:#0b120d;border:1px solid #344338;border-radius:15px;padding:18px 12px;color:white;text-align:left;transition:.25s;min-height:115px}.choice:hover{transform:translateY(-4px);border-color:var(--green);box-shadow:0 0 18px #c8ff0025}.choice.selected{border-color:var(--green);background:#c8ff0018;box-shadow:inset 0 0 0 1px var(--green),0 0 22px #c8ff0030}.choice strong{display:block;margin-bottom:8px}.choice small{color:var(--muted);line-height:1.5}
+.grip-detail{margin-top:16px;padding:16px 18px;background:#b6ff5c0d;border:1px solid #b6ff5c33;border-radius:13px;color:#dcebd5;line-height:1.7;min-height:65px}
+.step-actions{display:flex;justify-content:space-between;gap:12px;margin-top:25px}.step-actions button:disabled{opacity:.35;cursor:not-allowed}
+.grip-guide{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grip-card{background:#0b120d;border:1px solid var(--line);border-radius:16px;padding:22px;cursor:pointer;transition:.3s}.grip-card:hover,.grip-card.open{border-color:var(--green);transform:translateY(-5px);box-shadow:0 0 24px #c8ff0025,inset 0 0 18px #c8ff0008}.grip-icon{font-size:34px}.grip-card h3{margin:12px 0 7px}.grip-card p{color:var(--muted);font-size:13px;line-height:1.7}.grip-extra{display:none;color:#d7e7d4!important;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.grip-card.open .grip-extra{display:block;animation:sectionIn .3s ease}
+.result-wrap{display:none}.result-wrap.show{display:block;animation:sectionIn .6s ease}.result-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}.result-top h2{margin:0;font-size:30px}.result-count{color:var(--green);font-weight:800}.result-card{display:grid;grid-template-columns:.85fr 1.15fr;background:linear-gradient(130deg,#18251b,#0d130f);border:1px solid #b7ff0066;border-radius:24px;overflow:hidden;min-height:360px;animation:cardIn .45s ease;box-shadow:0 0 25px #c8ff001e,0 0 70px #9dff0010}.result-visual{display:grid;place-items:center;background:radial-gradient(circle,#527a20,#172a18 42%,#07100b 72%);font-size:clamp(100px,17vw,180px);position:relative;box-shadow:inset 0 0 55px #c8ff001c}.result-visual:after{content:"MOUSEFIT PICK";position:absolute;bottom:22px;letter-spacing:3px;font-size:10px;color:#a9c29d}.result-info{padding:clamp(22px,4vw,42px)}.tag{display:inline-block;background:#b6ff5c18;color:var(--green);border:1px solid #b6ff5c55;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:800}.result-info h3{font-size:32px;margin:16px 0 8px}.result-info p{color:var(--muted);line-height:1.7}.specs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.spec{background:#080e0a;border:1px solid var(--line);padding:10px 13px;border-radius:10px;font-size:13px}.score{font-size:14px;color:var(--green);font-weight:800}.carousel-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin:22px 0}.arrow{width:48px;height:48px;border-radius:50%;border:1px solid #51634d;background:#101811;color:var(--green);font-size:24px;transition:.2s}.arrow:hover{background:var(--green);color:#10160c;transform:scale(1.08)}.dots{display:flex;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#465246;border:0;padding:0}.dot.active{background:var(--green);width:24px;border-radius:8px}
+footer{text-align:center;padding:45px 20px;color:#748176;border-top:1px solid #ffffff12;font-size:12px}
+@keyframes cardIn{from{opacity:.3;transform:translateX(25px) scale(.985)}to{opacity:1;transform:none}}
+.tag,.score{ text-shadow:0 0 12px #c8ff0066 }.arrow{box-shadow:0 0 14px #c8ff001c}.arrow:hover{box-shadow:0 0 24px #c8ff0077}::selection{background:#c8ff00;color:#071007}
+@media(max-width:760px){header{padding:0 5%;height:65px}.nav{gap:10px}.nav button{font-size:12px}.hero{grid-template-columns:1fr;padding:70px 7% 35px;text-align:center;gap:15px}.hero p{margin:auto}.actions{justify-content:center}.hero-art{min-height:300px}.orb{width:260px}.orbit{width:310px}.section{padding:65px 6%}.choice-grid,.grip-guide{grid-template-columns:1fr}.step{min-height:360px}.result-card{grid-template-columns:1fr}.result-visual{min-height:210px}.result-visual:after{bottom:12px}.result-info h3{font-size:27px}}
+
+/* MOUSEFIT ambient neon environment */
+body{position:relative;isolation:isolate}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.28;
+ background-image:linear-gradient(#aaff0010 1px,transparent 1px),linear-gradient(90deg,#aaff0010 1px,transparent 1px);
+ background-size:58px 58px;mask-image:linear-gradient(to bottom,transparent 0%,black 22%,black 82%,transparent 100%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;
+ background:
+ radial-gradient(circle at 12% 28%,#c8ff00 0 1px,transparent 2px),
+ radial-gradient(circle at 78% 18%,#a4ff36 0 1px,transparent 2px),
+ radial-gradient(circle at 68% 72%,#c8ff00 0 1px,transparent 2px),
+ radial-gradient(circle at 24% 82%,#8dff00 0 1px,transparent 2px);
+ background-size:190px 210px,230px 260px,270px 230px,220px 250px;animation:particleDrift 32s linear infinite}
+#ambientCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.58}
+.neon-grid-floor{position:absolute;left:-15%;right:-15%;bottom:-130px;height:300px;pointer-events:none;z-index:-1;
+ background-image:linear-gradient(#baff0030 1px,transparent 1px),linear-gradient(90deg,#baff0030 1px,transparent 1px);
+ background-size:42px 42px;transform:perspective(260px) rotateX(58deg);transform-origin:top;
+ mask-image:linear-gradient(to bottom,black,transparent 85%);filter:drop-shadow(0 0 8px #aaff0033);animation:gridPulse 5s ease-in-out infinite}
+.hero{position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:8% -8%;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 65%,#aaff0012,transparent 58%),repeating-linear-gradient(135deg,transparent 0 54px,#baff0008 55px,transparent 56px 110px);
+ mask-image:radial-gradient(ellipse,black,transparent 72%)}
+.hero-art:after{content:"";position:absolute;width:min(48vw,520px);height:min(48vw,520px);border:1px solid #c8ff0022;border-radius:50%;box-shadow:0 0 55px #aaff0010,inset 0 0 55px #aaff000c;animation:ringBreathe 4s ease-in-out infinite;pointer-events:none}
+.section{position:relative}
+.panel,.grip-card,.result-card{backdrop-filter:blur(8px)}
+.panel:after{content:"";position:absolute;top:0;left:-70%;width:45%;height:1px;background:linear-gradient(90deg,transparent,#c8ff00,transparent);box-shadow:0 0 14px #c8ff00;animation:panelSweep 7s ease-in-out infinite;pointer-events:none}
+@keyframes particleDrift{to{background-position:190px -210px,-230px 260px,270px -230px,-220px 250px}}
+@keyframes gridPulse{50%{opacity:.55;filter:drop-shadow(0 0 15px #aaff0066)}}
+@keyframes ringBreathe{50%{transform:scale(1.035);opacity:.55}}
+@keyframes panelSweep{0%,35%{left:-70%;opacity:0}45%{opacity:1}75%,100%{left:130%;opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* === NEON SHOWTIME UPGRADE === */
+:root{--green:#d7ff00;--green2:#a8ff18;--glow:rgba(190,255,0,.34)}
+body{background-color:#030605;background-image:radial-gradient(ellipse at 15% 8%,rgba(116,255,0,.16),transparent 34%),radial-gradient(ellipse at 88% 24%,rgba(0,255,170,.10),transparent 30%),radial-gradient(ellipse at 50% 100%,rgba(154,255,0,.10),transparent 42%);}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;background-image:linear-gradient(rgba(185,255,0,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(185,255,0,.10) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+header,.hero,.panel,.guide-card,.result-card{position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;width:min(58vw,620px);aspect-ratio:1;border-radius:50%;right:-8%;top:2%;background:radial-gradient(circle,rgba(193,255,0,.17),rgba(91,255,0,.06) 42%,transparent 70%);filter:blur(8px);animation:haloPulse 5s ease-in-out infinite}
+.hero:after{content:"";position:absolute;z-index:-1;inset:8% 0 0;background:linear-gradient(110deg,transparent 20%,rgba(206,255,0,.045) 48%,transparent 72%);transform:skewY(-8deg);pointer-events:none}
+@keyframes haloPulse{0%,100%{transform:scale(.92);opacity:.65}50%{transform:scale(1.12);opacity:1}}
+button,.btn,.choice{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease}
+button:hover,.btn:hover,.choice:hover{transform:translateY(-3px);box-shadow:0 9px 30px rgba(179,255,0,.20),0 0 0 1px rgba(212,255,0,.18)}
+button:active,.btn:active,.choice:active{transform:translateY(0) scale(.98)}
+button.primary,.btn-primary,.hero button{position:relative;overflow:hidden;box-shadow:0 0 22px rgba(193,255,0,.24),inset 0 0 18px rgba(255,255,255,.10)}
+button.primary:after,.btn-primary:after,.hero button:after{content:"";position:absolute;top:-80%;left:-45%;width:32%;height:260%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shinePass 4.2s ease-in-out infinite}
+@keyframes shinePass{0%,58%{left:-50%}85%,100%{left:130%}}
+.panel,.guide-card,.result-card{border-color:rgba(190,255,0,.24);box-shadow:0 18px 60px rgba(0,0,0,.35),0 0 30px rgba(145,255,0,.055)}
+.panel:before,.guide-card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(216,255,0,.42),transparent 35%,rgba(0,255,170,.16) 72%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.choice.selected,.guide-card.open{box-shadow:0 0 0 1px var(--green),0 0 28px rgba(196,255,0,.18);background:linear-gradient(145deg,rgba(190,255,0,.12),rgba(9,24,13,.9))}
+.result-visual{filter:drop-shadow(0 0 24px rgba(190,255,0,.35));animation:mouseFloat 3.4s ease-in-out infinite}
+@keyframes mouseFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+.tag,.score{ text-shadow:0 0 16px rgba(196,255,0,.35)}
+.progress-bar,.progress-fill{box-shadow:0 0 14px rgba(190,255,0,.65)}
+.dot.active{box-shadow:0 0 0 4px rgba(190,255,0,.12),0 0 18px rgba(190,255,0,.8)}
+input:focus,select:focus{outline:none;border-color:var(--green)!important;box-shadow:0 0 0 3px rgba(190,255,0,.12),0 0 20px rgba(190,255,0,.12)}
+footer{border-top:1px solid rgba(190,255,0,.12);text-shadow:0 0 14px rgba(190,255,0,.12)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+  </style>
 </head>
-
 <body>
+<canvas id="ambientCanvas"></canvas>
 
 <header>
-  <a href="#" class="logo">MOUSE<span>FIT</span></a>
-
-  <nav>
-    <a href="#home">HOME</a>
-    <a href="#recommend">RECOMMEND</a>
-    <a href="#about">ABOUT</a>
+  <div class="logo" onclick="goHome()" style="cursor:pointer">Mouse<span>Fit</span></div>
+  <nav class="nav">
+    <button class="home-btn" onclick="goHome()">HOME</button>
+    <button onclick="showAbout()">ABOUT</button>
   </nav>
 </header>
 
 <main>
-
-<section class="container hero" id="home">
-  <div class="hero-text">
-    <div class="tag">PERSONAL MOUSE FINDER</div>
-
-    <h1>
-      FIND YOUR<br>
-      <span>PERFECT</span><br>
-      MOUSE.
-    </h1>
-
-    <p>
-      수많은 마우스 중 나에게 가장 잘 맞는 제품은 무엇일까?<br>
-      손 크기와 그립법, 사용 목적을 분석하여<br>
-      나에게 어울리는 마우스를 찾아보세요.
-    </p>
-
-    <a href="#recommend" class="main-btn">
-      나에게 맞는 마우스 찾기 →
-    </a>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow">FIND YOUR PERFECT MOUSE</div>
+    <h1>마우스도<br><em>나에게 맞게.</em></h1>
+    <p>손 크기와 그립 방식, 사용 목적을 분석해 나에게 가장 잘 맞는 마우스를 찾아보세요.</p>
+    <div class="actions">
+      <button class="btn primary" onclick="startRecommend()">맞춤 추천 시작하기 →</button>
+      <button class="btn secondary" onclick="openGripGuide()">그립 방식 알아보기</button>
+    </div>
   </div>
-
-  <div class="hero-visual">
+  <div class="hero-art">
     <div class="orbit"></div>
-    <div class="orbit2"></div>
+    <div class="orb">
+      <div class="mouse-shape">🖱️</div>
+    </div>
+  </div>
+  <div class="neon-grid-floor"></div>
+</section>
 
-    <div class="mouse-graphic">
-      <div class="mouse-light"></div>
+<section class="section hidden-section" id="recommendSection">
+  <div class="section-head">
+    <div class="eyebrow">PERSONAL MOUSE FINDER</div>
+    <h2>나에게 맞는 마우스 찾기</h2>
+    <p>아래 질문에 답하면 입력한 정보를 바탕으로 마우스를 추천해 드립니다.</p>
+  </div>
+
+  <div class="panel">
+    <div class="progress-top">
+      <span id="stepLabel">STEP 1 / 6</span>
+      <span id="progressPercent">17%</span>
+    </div>
+    <div class="progress"><span id="progressFill"></span></div>
+
+    <div class="step active" data-step="0">
+      <h3>손 길이를 입력해 주세요.</h3>
+      <p class="hint">손목 시작 부분부터 가운데 손가락 끝까지의 길이를 측정해 주세요.</p>
+      <div class="field">
+        <label for="handLength">손 길이</label>
+        <input id="handLength" type="number" min="10" max="25" step="0.1" placeholder="예: 18.5">
+        <div class="unit">단위: cm</div>
+      </div>
+    </div>
+
+    <div class="step" data-step="1">
+      <h3>손 너비를 입력해 주세요.</h3>
+      <p class="hint">엄지손가락을 제외하고 손바닥에서 가장 넓은 부분을 측정해 주세요.</p>
+      <div class="field">
+        <label for="handWidth">손 너비</label>
+        <input id="handWidth" type="number" min="5" max="15" step="0.1" placeholder="예: 9.0">
+        <div class="unit">단위: cm</div>
+      </div>
+    </div>
+
+    <div class="step" data-step="2">
+      <h3>주로 사용하는 그립 방식은?</h3>
+      <p class="hint">마우스를 잡을 때 손바닥과 손가락이 닿는 형태를 선택해 주세요.</p>
+      <div class="choice-grid">
+        <button class="choice" data-group="grip" data-value="팜 그립" onclick="selectChoice(this)">
+          <strong>팜 그립</strong>
+          <small>손바닥 전체가 마우스에 닿는 방식</small>
+        </button>
+        <button class="choice" data-group="grip" data-value="클로 그립" onclick="selectChoice(this)">
+          <strong>클로 그립</strong>
+          <small>손가락을 갈고리처럼 구부리는 방식</small>
+        </button>
+        <button class="choice" data-group="grip" data-value="핑거팁 그립" onclick="selectChoice(this)">
+          <strong>핑거팁 그립</strong>
+          <small>손가락 끝으로 마우스를 조작하는 방식</small>
+        </button>
+      </div>
+      <div class="grip-detail" id="gripDetail">그립 방식을 선택하면 특징이 여기에 표시됩니다.</div>
+    </div>
+
+    <div class="step" data-step="3">
+      <h3>마우스를 주로 어떤 용도로 사용하나요?</h3>
+      <p class="hint">가장 많이 사용하는 용도를 선택해 주세요.</p>
+      <div class="choice-grid">
+        <button class="choice" data-group="purpose" data-value="FPS 게임" onclick="selectChoice(this)">
+          <strong>FPS 게임</strong>
+          <small>정밀한 조준과 빠른 움직임</small>
+        </button>
+        <button class="choice" data-group="purpose" data-value="업무 및 작업" onclick="selectChoice(this)">
+          <strong>업무 및 작업</strong>
+          <small>장시간 사용과 편안한 그립</small>
+        </button>
+        <button class="choice" data-group="purpose" data-value="올라운드" onclick="selectChoice(this)">
+          <strong>올라운드</strong>
+          <small>게임과 일상 작업 모두</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="step" data-step="4">
+      <h3>생각하는 예산은 얼마인가요?</h3>
+      <p class="hint">마우스 구매에 사용할 예산을 선택해 주세요.</p>
+      <div class="choice-grid">
+        <button class="choice" data-group="budget" data-value="5만원 이하" onclick="selectChoice(this)">
+          <strong>5만원 이하</strong>
+          <small>가성비 중심</small>
+        </button>
+        <button class="choice" data-group="budget" data-value="5~10만원" onclick="selectChoice(this)">
+          <strong>5~10만원</strong>
+          <small>성능과 가격의 균형</small>
+        </button>
+        <button class="choice" data-group="budget" data-value="10만원 이상" onclick="selectChoice(this)">
+          <strong>10만원 이상</strong>
+          <small>고성능 제품 중심</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="step" data-step="5">
+      <h3>선호하는 마우스 무게는?</h3>
+      <p class="hint">평소 사용하기 편하다고 생각하는 무게를 선택해 주세요.</p>
+      <div class="choice-grid">
+        <button class="choice" data-group="weight" data-value="가벼운 무게" onclick="selectChoice(this)">
+          <strong>가벼운 무게</strong>
+          <small>빠른 움직임과 가벼운 조작</small>
+        </button>
+        <button class="choice" data-group="weight" data-value="보통 무게" onclick="selectChoice(this)">
+          <strong>보통 무게</strong>
+          <small>안정감과 가벼움의 균형</small>
+        </button>
+        <button class="choice" data-group="weight" data-value="무거운 무게" onclick="selectChoice(this)">
+          <strong>무거운 무게</strong>
+          <small>묵직하고 안정적인 조작</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="step-actions">
+      <button class="btn secondary" id="prevBtn" onclick="prevStep()" disabled>← 이전</button>
+      <button class="btn primary" id="nextBtn" onclick="nextStep()">다음 →</button>
     </div>
   </div>
 </section>
 
-<section class="container info-strip" id="about">
-
-  <div class="info-card">
-    <strong>01</strong>
-    <p>손 크기에 맞는 마우스 추천</p>
+<section class="section hidden-section" id="gripSection">
+  <div class="section-head">
+    <div class="eyebrow">GRIP STYLE GUIDE</div>
+    <h2>나의 그립 방식 알아보기</h2>
+    <p>각 그립 카드를 눌러 자세한 특징을 확인해 보세요.</p>
   </div>
-
-  <div class="info-card">
-    <strong>02</strong>
-    <p>사용 목적에 따른 제품 분석</p>
-  </div>
-
-  <div class="info-card">
-    <strong>03</strong>
-    <p>예산을 고려한 맞춤 추천</p>
-  </div>
-
-</section>
-
-<section class="recommend-section" id="recommend">
-  <div class="container">
-
-    <div class="recommend-heading">
-      <div class="tag">MOUSE ANALYSIS SYSTEM</div>
-      <h2 class="section-title">FIND YOUR MOUSE</h2>
-      <p class="section-desc">
-        아래 항목을 선택하면 조건에 맞는 마우스를 추천해 드립니다.
-      </p>
+  <div class="grip-guide">
+    <div class="grip-card" onclick="toggleGrip(this)">
+      <div class="grip-icon">✋</div>
+      <h3>팜 그립</h3>
+      <p>손바닥 전체가 마우스에 밀착되는 방식입니다.</p>
+      <p class="grip-extra">손바닥으로 마우스를 안정적으로 지지합니다. 편안함과 안정감을 중요하게 생각하는 사용자에게 적합할 수 있습니다.</p>
     </div>
-
-    <div class="form-panel">
-
-      <div class="question">
-        <label><span>01</span> 손 크기는 어느 정도인가요?</label>
-
-        <div class="options" data-group="hand">
-          <button class="option" data-value="small">작은 편</button>
-          <button class="option active" data-value="medium">보통</button>
-          <button class="option" data-value="large">큰 편</button>
-        </div>
-      </div>
-
-      <div class="question">
-        <label><span>02</span> 주로 사용하는 그립법은?</label>
-
-        <div class="options" data-group="grip">
-          <button class="option active" data-value="palm">팜 그립</button>
-          <button class="option" data-value="claw">클로 그립</button>
-          <button class="option" data-value="fingertip">핑거팁 그립</button>
-        </div>
-      </div>
-
-      <div class="question">
-        <label><span>03</span> 주로 어떤 용도로 사용하나요?</label>
-
-        <div class="options" data-group="purpose">
-          <button class="option active" data-value="gaming">게임</button>
-          <button class="option" data-value="office">사무 작업</button>
-          <button class="option" data-value="design">디자인 및 작업</button>
-        </div>
-      </div>
-
-      <div class="question">
-        <label><span>04</span> 생각하는 예산은 얼마인가요?</label>
-
-        <select id="budget">
-          <option value="30000">3만 원 이하</option>
-          <option value="50000" selected>3만~5만 원</option>
-          <option value="100000">5만~10만 원</option>
-          <option value="200000">10만 원 이상</option>
-        </select>
-      </div>
-
-      <button class="submit-btn" onclick="recommendMouse()">
-        나에게 맞는 마우스 분석하기 →
-      </button>
-
+    <div class="grip-card" onclick="toggleGrip(this)">
+      <div class="grip-icon">🖐️</div>
+      <h3>클로 그립</h3>
+      <p>손가락을 구부려 갈고리 모양으로 잡는 방식입니다.</p>
+      <p class="grip-extra">손바닥 뒤쪽은 마우스에 닿고 손가락은 구부려 조작합니다. 클릭 반응과 움직임의 균형을 원하는 사용자에게 적합할 수 있습니다.</p>
     </div>
-
-    <div class="result-area" id="result">
-      <div class="result-card">
-        <div class="result-label">YOUR MOUSE RESULT</div>
-        <h3 id="resultName"></h3>
-        <p id="resultDescription"></p>
-
-        <div class="result-tags" id="resultTags"></div>
-      </div>
+    <div class="grip-card" onclick="toggleGrip(this)">
+      <div class="grip-icon">👆</div>
+      <h3>핑거팁 그립</h3>
+      <p>손가락 끝부분만으로 마우스를 잡는 방식입니다.</p>
+      <p class="grip-extra">손바닥이 마우스에 거의 닿지 않습니다. 손가락으로 세밀하게 조작하는 것을 선호하는 사용자에게 적합할 수 있습니다.</p>
     </div>
-
   </div>
 </section>
 
+<section class="section result-wrap" id="resultSection">
+  <div class="result-top">
+    <h2>추천 결과</h2>
+    <span class="result-count" id="resultCount">01 / 03</span>
+  </div>
+  <div id="resultCard"></div>
+  <div class="carousel-controls">
+    <button class="arrow" onclick="changeResult(-1)" aria-label="이전 추천">‹</button>
+    <div class="dots" id="resultDots"></div>
+    <button class="arrow" onclick="changeResult(1)" aria-label="다음 추천">›</button>
+  </div>
+  <div id="fitAnalysis"></div>
+</section>
+
+<section class="section" id="aboutSection">
+  <div class="section-head">
+    <div class="eyebrow">ABOUT MOUSEFIT</div>
+    <h2>마우스 선택을 더 쉽게</h2>
+    <p>MouseFit은 손 크기와 그립 방식, 사용 목적 등을 바탕으로 마우스 선택에 도움을 주는 프로젝트입니다.</p>
+  </div>
+  <div class="panel">
+    <h3>나에게 맞는 마우스가 중요한 이유</h3>
+    <p class="hint">마우스는 단순히 컴퓨터를 조작하는 도구가 아닙니다. 손 크기와 그립 방식, 사용 환경에 따라 편안함과 조작감이 달라질 수 있습니다.</p>
+    <p class="hint">MouseFit은 사용자의 선택 기준을 정리하고, 제품을 비교하는 데 도움을 주는 것을 목표로 합니다.</p>
+  </div>
+</section>
 </main>
 
 <footer>
-  <strong>MOUSEFIT</strong><br>
-  FIND THE MOUSE THAT FITS YOU.<br>
-  본 사이트의 추천은 선택 조건을 기반으로 한 참고용 결과입니다.
+  © 2026 MouseFit. Find the mouse that fits you.<br>
+  추천 결과는 참고용 데모 데이터이며 실제 제품 정보 및 구매 가능 여부와 다를 수 있습니다.
 </footer>
-
 <script>
-const selected = {
-  hand: "medium",
-  grip: "palm",
-  purpose: "gaming"
+const userData = {
+  handLength: 0,
+  handWidth: 0,
+  grip: "",
+  purpose: "",
+  budget: "",
+  weight: ""
 };
 
-/* 선택 버튼 처리 */
-document.querySelectorAll(".options").forEach(group => {
-  group.querySelectorAll(".option").forEach(button => {
-    button.addEventListener("click", () => {
+let currentStep = 0;
+let currentResult = 0;
+let recommendations = [];
 
-      group.querySelectorAll(".option").forEach(item => {
-        item.classList.remove("active");
-      });
+const gripDescriptions = {
+  "팜 그립": "손바닥 전체가 마우스에 닿는 안정적인 방식입니다.",
+  "클로 그립": "손가락을 구부려 빠르고 정밀하게 조작하는 방식입니다.",
+  "핑거팁 그립": "손가락 끝으로 가볍고 자유롭게 조작하는 방식입니다."
+};
 
-      button.classList.add("active");
-
-      const groupName = group.dataset.group;
-      selected[groupName] = button.dataset.value;
-
-    });
-  });
-});
-
-/* 마우스 추천 데이터 */
-const mice = [
+const mouseDatabase = [
   {
-    name: "Logitech G102",
-    hand: ["small", "medium"],
-    grip: ["claw", "fingertip"],
-    purpose: ["gaming"],
-    price: 30000,
-    description: "가벼운 사용감과 기본적인 게이밍 기능을 갖춘 유선 마우스입니다. 입문용 게이밍 마우스를 찾는 사람에게 적합한 선택지입니다.",
-    tags: ["게이밍", "유선", "입문용"]
+    name: "Aero Light X",
+    emoji: "🖱️",
+    type: "초경량 게이밍",
+    weight: "가벼운 무게",
+    grip: ["클로 그립", "핑거팁 그립"],
+    minLength: 16,
+    maxLength: 19,
+    minWidth: 7,
+    maxWidth: 10,
+    purposes: ["FPS 게임", "올라운드"],
+    budgets: ["5~10만원", "10만원 이상"],
+    description: "가벼운 움직임과 빠른 조작을 중시하는 사용자에게 추천하는 데모 모델입니다.",
+    price: "약 89,000원",
+    score: 0
   },
   {
-    name: "Logitech G304",
-    hand: ["small", "medium"],
-    grip: ["claw", "fingertip"],
-    purpose: ["gaming", "office"],
-    price: 50000,
-    description: "무선 방식으로 책상 위를 깔끔하게 사용할 수 있는 마우스입니다. 게임과 일상적인 작업을 함께 하는 사람에게 적합합니다.",
-    tags: ["무선", "게이밍", "휴대성"]
+    name: "Comfort Pro M",
+    emoji: "🖱️",
+    type: "인체공학 디자인",
+    weight: "보통 무게",
+    grip: ["팜 그립", "클로 그립"],
+    minLength: 17,
+    maxLength: 21,
+    minWidth: 8,
+    maxWidth: 11,
+    purposes: ["업무 및 작업", "올라운드"],
+    budgets: ["5만원 이하", "5~10만원"],
+    description: "안정적인 그립과 편안한 사용감을 중심으로 설계된 데모 모델입니다.",
+    price: "약 59,000원",
+    score: 0
   },
   {
-    name: "Razer DeathAdder Essential",
-    hand: ["medium", "large"],
-    grip: ["palm", "claw"],
-    purpose: ["gaming"],
-    price: 30000,
-    description: "인체공학적인 오른손 디자인이 특징인 유선 게이밍 마우스입니다. 손바닥으로 마우스를 감싸는 그립을 선호하는 사람에게 추천합니다.",
-    tags: ["인체공학", "유선", "게이밍"]
+    name: "Precision V2",
+    emoji: "🖱️",
+    type: "정밀 컨트롤",
+    weight: "가벼운 무게",
+    grip: ["클로 그립", "핑거팁 그립"],
+    minLength: 15,
+    maxLength: 19,
+    minWidth: 7,
+    maxWidth: 10,
+    purposes: ["FPS 게임"],
+    budgets: ["5~10만원", "10만원 이상"],
+    description: "정밀한 조작과 민첩한 움직임을 중시하는 사용자를 위한 데모 모델입니다.",
+    price: "약 109,000원",
+    score: 0
   },
   {
-    name: "Logitech G502 HERO",
-    hand: ["medium", "large"],
-    grip: ["palm", "claw"],
-    purpose: ["gaming", "design"],
-    price: 100000,
-    description: "다양한 버튼과 무게 조절 기능을 갖춘 마우스입니다. 여러 기능을 활용하거나 정밀한 조작이 필요한 사용자에게 적합합니다.",
-    tags: ["다기능", "정밀 조작", "유선"]
+    name: "Daily Balance",
+    emoji: "🖱️",
+    type: "올라운드형",
+    weight: "보통 무게",
+    grip: ["팜 그립", "클로 그립"],
+    minLength: 16,
+    maxLength: 21,
+    minWidth: 7,
+    maxWidth: 11,
+    purposes: ["업무 및 작업", "올라운드"],
+    budgets: ["5만원 이하", "5~10만원"],
+    description: "일상 작업과 가벼운 게임을 함께 즐기는 사용자를 위한 데모 모델입니다.",
+    price: "약 39,000원",
+    score: 0
   },
   {
-    name: "Logitech MX Master 3S",
-    hand: ["medium", "large"],
-    grip: ["palm"],
-    purpose: ["office", "design"],
-    price: 150000,
-    description: "편안한 그립감과 다양한 작업 기능을 갖춘 업무용 마우스입니다. 문서 작업이나 디자인 작업을 자주 하는 사람에게 추천합니다.",
-    tags: ["사무용", "무선", "생산성"]
-  },
-  {
-    name: "Razer Viper Mini",
-    hand: ["small", "medium"],
-    grip: ["claw", "fingertip"],
-    purpose: ["gaming"],
-    price: 50000,
-    description: "작은 크기와 가벼운 디자인이 특징인 마우스입니다. 작은 손이나 빠른 움직임을 선호하는 게이머에게 적합합니다.",
-    tags: ["컴팩트", "경량", "게이밍"]
+    name: "Heavy Control Z",
+    emoji: "🖱️",
+    type: "안정적인 컨트롤",
+    weight: "무거운 무게",
+    grip: ["팜 그립"],
+    minLength: 18,
+    maxLength: 22,
+    minWidth: 8,
+    maxWidth: 12,
+    purposes: ["업무 및 작업", "올라운드"],
+    budgets: ["5만원 이하", "5~10만원", "10만원 이상"],
+    description: "묵직한 무게감과 안정적인 조작을 선호하는 사용자를 위한 데모 모델입니다.",
+    price: "약 49,000원",
+    score: 0
   }
 ];
 
-/* 추천 알고리즘 */
-function recommendMouse() {
-
-  const budget = Number(document.getElementById("budget").value);
-
-  let candidates = mice.map(mouse => {
-
-    let score = 0;
-
-    if (mouse.hand.includes(selected.hand)) score += 3;
-    if (mouse.grip.includes(selected.grip)) score += 3;
-    if (mouse.purpose.includes(selected.purpose)) score += 5;
-
-    if (mouse.price <= budget) score += 3;
-    else score -= 3;
-
-    return {
-      ...mouse,
-      score
-    };
-
-  });
-
-  candidates.sort((a,b) => b.score - a.score);
-
-  const best = candidates[0];
-
-  const result = document.getElementById("result");
-
-  document.getElementById("resultName").textContent = best.name;
-
-  document.getElementById("resultDescription").textContent =
-    best.description +
-    " 예상 가격은 약 " +
-    best.price.toLocaleString("ko-KR") +
-    "원입니다. 실제 판매 가격은 판매처와 시기에 따라 달라질 수 있습니다.";
-
-  document.getElementById("resultTags").innerHTML =
-    best.tags.map(tag => `<span>${tag}</span>`).join("");
-
-  result.style.display = "block";
-
-  result.scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
-
+function goHome() {
+  document.getElementById("home").scrollIntoView({behavior:"smooth"});
+  document.getElementById("recommendSection").classList.remove("show");
+  document.getElementById("gripSection").classList.remove("show");
+  document.getElementById("resultSection").classList.remove("show");
+  document.getElementById("resultSection").style.display = "none";
 }
+
+function startRecommend() {
+  document.getElementById("gripSection").classList.remove("show");
+  document.getElementById("resultSection").classList.remove("show");
+  document.getElementById("resultSection").style.display = "none";
+  document.getElementById("recommendSection").classList.add("show");
+  document.getElementById("recommendSection").scrollIntoView({behavior:"smooth"});
+  currentStep = 0;
+  updateStep();
+}
+
+function openGripGuide() {
+  document.getElementById("recommendSection").classList.remove("show");
+  document.getElementById("resultSection").classList.remove("show");
+  document.getElementById("resultSection").style.display = "none";
+  document.getElementById("gripSection").classList.add("show");
+  document.getElementById("gripSection").scrollIntoView({behavior:"smooth"});
+}
+
+function showAbout() {
+  document.getElementById("aboutSection").scrollIntoView({behavior:"smooth"});
+}
+
+function toggleGrip(card) {
+  card.classList.toggle("open");
+}
+
+function selectChoice(button) {
+  const group = button.dataset.group;
+  const value = button.dataset.value;
+
+  document.querySelectorAll('[data-group="' + group + '"]').forEach(item => {
+    item.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+  userData[group] = value;
+
+  if (group === "grip") {
+    document.getElementById("gripDetail").textContent =
+      gripDescriptions[value];
+  }
+}
+
+function updateStep() {
+  document.querySelectorAll(".step").forEach((step, index) => {
+    step.classList.toggle("active", index === currentStep);
+  });
+
+  const percent = Math.round(((currentStep + 1) / 6) * 100);
+
+  document.getElementById("stepLabel").textContent =
+    `STEP ${currentStep + 1} / 6`;
+
+  document.getElementById("progressPercent").textContent =
+    percent + "%";
+
+  document.getElementById("progressFill").style.width =
+    percent + "%";
+
+  document.getElementById("prevBtn").disabled =
+    currentStep === 0;
+
+  document.getElementById("nextBtn").textContent =
+    currentStep === 5 ? "추천 결과 보기 →" : "다음 →";
+}
+
+function validateStep() {
+  if (currentStep === 0) {
+    const value = Number(document.getElementById("handLength").value);
+
+    if (!value || value < 10 || value > 25) {
+      alert("손 길이를 10~25cm 사이로 입력해 주세요.");
+      return false;
+    }
+
+    userData.handLength = value;
+  }
+
+  if (currentStep === 1) {
+    const value = Number(document.getElementById("handWidth").value);
+
+    if (!value || value < 5 || value > 15) {
+      alert("손 너비를 5~15cm 사이로 입력해 주세요.");
+      return false;
+    }
+
+    userData.handWidth = value;
+  }
+
+  if (currentStep === 2 && !userData.grip) {
+    alert("그립 방식을 선택해 주세요.");
+    return false;
+  }
+
+  if (currentStep === 3 && !userData.purpose) {
+    alert("사용 목적을 선택해 주세요.");
+    return false;
+  }
+
+  if (currentStep === 4 && !userData.budget) {
+    alert("예산을 선택해 주세요.");
+    return false;
+  }
+
+  if (currentStep === 5 && !userData.weight) {
+    alert("선호하는 무게를 선택해 주세요.");
+    return false;
+  }
+
+  return true;
+}
+
+function nextStep() {
+  if (!validateStep()) return;
+
+  if (currentStep < 5) {
+    currentStep++;
+    updateStep();
+  } else {
+    makeRecommendations();
+  }
+}
+
+function prevStep() {
+  if (currentStep > 0) {
+    currentStep--;
+    updateStep();
+  }
+}
+
+function calculateScore(mouse) {
+  let score = 0;
+
+  if (mouse.grip.includes(userData.grip)) score += 30;
+
+  if (
+    userData.handLength >= mouse.minLength &&
+    userData.handLength <= mouse.maxLength
+  ) {
+    score += 20;
+  } else {
+    score += Math.max(
+      0,
+      20 - Math.min(
+        Math.abs(userData.handLength - mouse.minLength),
+        Math.abs(userData.handLength - mouse.maxLength)
+      ) * 5
+    );
+  }
+
+  if (
+    userData.handWidth >= mouse.minWidth &&
+    userData.handWidth <= mouse.maxWidth
+  ) {
+    score += 15;
+  } else {
+    score += Math.max(
+      0,
+      15 - Math.min(
+        Math.abs(userData.handWidth - mouse.minWidth),
+        Math.abs(userData.handWidth - mouse.maxWidth)
+      ) * 4
+    );
+  }
+
+  if (mouse.purposes.includes(userData.purpose)) score += 20;
+
+  if (mouse.budgets.includes(userData.budget)) score += 10;
+
+  if (mouse.weight === userData.weight) score += 5;
+
+  return Math.round(score);
+}
+
+function makeRecommendations() {
+  recommendations = mouseDatabase
+    .map(mouse => ({
+      ...mouse,
+      score: calculateScore(mouse)
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3);
+
+  currentResult = 0;
+
+  document.getElementById("recommendSection").classList.remove("show");
+  document.getElementById("resultSection").style.display = "block";
+  document.getElementById("resultSection").classList.add("show");
+
+  renderResult();
+  document.getElementById("resultSection").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+function renderResult() {
+  const mouse = recommendations[currentResult];
+
+  document.getElementById("resultCount").textContent =
+    String(currentResult + 1).padStart(2, "0") + " / 03";
+
+  document.getElementById("resultCard").innerHTML = `
+    <div class="result-card">
+      <div class="result-visual">${mouse.emoji}</div>
+      <div class="result-info">
+        <span class="tag">${mouse.type}</span>
+        <h3>${mouse.name}</h3>
+        <p>${mouse.description}</p>
+        <div class="specs">
+          <span class="spec">무게: ${mouse.weight}</span>
+          <span class="spec">가격대: ${mouse.price}</span>
+          <span class="spec">그립: ${mouse.grip.join(", ")}</span>
+        </div>
+        <div class="score">추천 적합도 ${mouse.score}점</div>
+      </div>
+    </div>
+  `;
+
+  renderDots();
+  renderFitAnalysis(mouse);
+}
+
+function renderDots() {
+  document.getElementById("resultDots").innerHTML =
+    recommendations.map((mouse, index) => `
+      <button
+        class="dot ${index === currentResult ? "active" : ""}"
+        onclick="goToResult(${index})"
+        aria-label="${index + 1}번째 추천 결과">
+      </button>
+    `).join("");
+}
+
+function changeResult(direction) {
+  currentResult =
+    (currentResult + direction + recommendations.length) %
+    recommendations.length;
+
+  renderResult();
+}
+
+function goToResult(index) {
+  currentResult = index;
+  renderResult();
+}
+
+function renderFitAnalysis(mouse) {
+  const gripFit = mouse.grip.includes(userData.grip);
+  const lengthFit =
+    userData.handLength >= mouse.minLength &&
+    userData.handLength <= mouse.maxLength;
+  const widthFit =
+    userData.handWidth >= mouse.minWidth &&
+    userData.handWidth <= mouse.maxWidth;
+  const purposeFit = mouse.purposes.includes(userData.purpose);
+  const budgetFit = mouse.budgets.includes(userData.budget);
+  const weightFit = mouse.weight === userData.weight;
+
+  const checks = [
+    {
+      title:"그립 방식",
+      value:userData.grip,
+      fit:gripFit,
+      detail:gripFit
+        ? "이 마우스가 지원하는 그립 방식입니다."
+        : "선택한 그립 방식과 차이가 있을 수 있습니다."
+    },
+    {
+      title:"손 길이",
+      value:userData.handLength + "cm",
+      fit:lengthFit,
+      detail:lengthFit
+        ? "추천 모델의 손 길이 범위에 포함됩니다."
+        : "추천 모델의 권장 손 길이 범위를 벗어납니다."
+    },
+    {
+      title:"손 너비",
+      value:userData.handWidth + "cm",
+      fit:widthFit,
+      detail:widthFit
+        ? "추천 모델의 손 너비 범위에 포함됩니다."
+        : "추천 모델의 권장 손 너비 범위를 벗어납니다."
+    },
+    {
+      title:"사용 목적",
+      value:userData.purpose,
+      fit:purposeFit,
+      detail:purposeFit
+        ? "선택한 사용 목적과 잘 맞습니다."
+        : "선택한 사용 목적과 차이가 있을 수 있습니다."
+    },
+    {
+      title:"예산",
+      value:userData.budget,
+      fit:budgetFit,
+      detail:budgetFit
+        ? "선택한 예산 범위에 포함되는 모델입니다."
+        : "선택한 예산 범위와 차이가 있을 수 있습니다."
+    },
+    {
+      title:"선호 무게",
+      value:userData.weight,
+      fit:weightFit,
+      detail:weightFit
+        ? "선호하는 무게와 일치합니다."
+        : "선호하는 무게와 차이가 있습니다."
+    }
+  ];
+
+  const fitCount = checks.filter(item => item.fit).length;
+  const percent = Math.round((fitCount / checks.length) * 100);
+
+  document.getElementById("fitAnalysis").innerHTML = `
+    <div class="analysis-panel">
+      <div class="analysis-heading">
+        <span class="eyebrow">YOUR FIT ANALYSIS</span>
+        <h2>내 선택 기준 분석</h2>
+        <p>내가 입력한 정보와 추천 마우스의 특징을 비교했습니다.</p>
+      </div>
+
+      <div class="analysis-summary">
+        <div class="summary-title">나의 선택 기준</div>
+        <div class="summary-chips">
+          <span>손 길이 ${userData.handLength}cm</span>
+          <span>손 너비 ${userData.handWidth}cm</span>
+          <span>${userData.grip}</span>
+          <span>${userData.purpose}</span>
+          <span>${userData.budget}</span>
+          <span>${userData.weight}</span>
+        </div>
+      </div>
+
+      <div class="analysis-score">
+        <div class="analysis-score-top">
+          <strong>선택 기준 일치도</strong>
+          <strong class="analysis-percent">${percent}%</strong>
+        </div>
+        <div class="analysis-track">
+          <span class="analysis-fill" style="--fill:${percent}%"></span>
+        </div>
+        <p>${fitCount}개 항목이 추천 마우스의 조건과 일치합니다.</p>
+      </div>
+
+      <div class="analysis-grid">
+        ${checks.map((item, index) => `
+          <div class="analysis-item" style="--delay:${index * 90}ms">
+            <div class="analysis-item-top">
+              <strong>${item.title}</strong>
+              <span class="${item.fit ? "fit-good" : "fit-warn"}">
+                ${item.fit ? "✓ 반영됨" : "참고 필요"}
+              </span>
+            </div>
+            <div class="analysis-value">${item.value}</div>
+            <p>${item.detail}</p>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="analysis-note">
+        ※ 분석 결과는 MouseFit의 데모 추천 데이터에 따른 참고 정보입니다.
+        실제 제품의 크기와 착용감은 다를 수 있습니다.
+      </div>
+    </div>
+  `;
+}
+  /* 선택 기준 분석 디자인 */
 </script>
 
-</body>
-</html>
+<style>
+.analysis-panel{
+  margin-top:35px;
+  padding:clamp(20px,4vw,36px);
+  background:linear-gradient(145deg,#101d13f5,#070e0a);
+  border:1px solid rgba(190,255,0,.28);
+  border-radius:22px;
+  box-shadow:0 0 35px rgba(145,255,0,.08),0 20px 55px #0007;
+  position:relative;
+  overflow:hidden;
+}
 
+.analysis-heading{
+  text-align:center;
+  margin-bottom:28px;
+}
+
+.analysis-heading h2{
+  font-size:clamp(26px,4vw,36px);
+  margin:12px 0;
+  letter-spacing:-1px;
+}
+
+.analysis-heading p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+}
+
+.analysis-summary{
+  padding:20px;
+  background:#0b160e;
+  border:1px solid #baff0028;
+  border-radius:16px;
+  margin-bottom:20px;
+}
+
+.summary-title{
+  font-weight:800;
+  margin-bottom:14px;
+  color:var(--green);
+}
+
+.summary-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+.summary-chips span{
+  padding:9px 13px;
+  background:#c8ff0010;
+  border:1px solid #c8ff0035;
+  border-radius:30px;
+  color:#eaffd6;
+  font-size:13px;
+  animation:chipAppear .5s ease both;
+}
+
+@keyframes chipAppear{
+  from{
+    opacity:0;
+    transform:translateY(12px) scale(.95);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+.analysis-score{
+  padding:22px;
+  background:linear-gradient(120deg,#152418,#0b130d);
+  border:1px solid #baff0030;
+  border-radius:16px;
+  margin-bottom:20px;
+}
+
+.analysis-score-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+.analysis-percent{
+  font-size:27px;
+  color:var(--green);
+  text-shadow:0 0 16px #c8ff0077;
+}
+
+.analysis-track{
+  height:10px;
+  margin:17px 0 12px;
+  background:#28352a;
+  border-radius:30px;
+  overflow:hidden;
+}
+
+.analysis-fill{
+  display:block;
+  height:100%;
+  width:0;
+  border-radius:30px;
+  background:linear-gradient(90deg,#6dba00,#d7ff00,#a8ff18);
+  box-shadow:0 0 18px #c8ff0099;
+  animation:fillBar 1.5s cubic-bezier(.2,.8,.2,1) .3s forwards;
+}
+
+@keyframes fillBar{
+  to{width:var(--fill)}
+}
+
+.analysis-score p{
+  color:var(--muted);
+  font-size:13px;
+  margin:0;
+}
+
+.analysis-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+
+.analysis-item{
+  padding:18px;
+  background:linear-gradient(145deg,#101b13,#09100b);
+  border:1px solid #aaff0026;
+  border-radius:14px;
+  opacity:0;
+  transform:translateY(22px);
+  animation:analysisCardIn .65s cubic-bezier(.2,.8,.2,1) forwards;
+  animation-delay:var(--delay);
+  transition:
+    transform .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+.analysis-item:hover{
+  transform:translateY(-5px);
+  border-color:#c8ff0088;
+  box-shadow:0 0 24px #c8ff0025;
+}
+
+@keyframes analysisCardIn{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.analysis-item-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+
+.analysis-item-top strong{
+  font-size:15px;
+}
+
+.fit-good,.fit-warn{
+  font-size:11px;
+  font-weight:800;
+  padding:6px 9px;
+  border-radius:20px;
+  white-space:nowrap;
+}
+
+.fit-good{
+  color:#c8ff00;
+  background:#c8ff0018;
+  border:1px solid #c8ff0040;
+}
+
+.fit-warn{
+  color:#ffc878;
+  background:#ffb34712;
+  border:1px solid #ffb34735;
+}
+
+.analysis-value{
+  margin-top:14px;
+  font-size:19px;
+  font-weight:900;
+  color:#f2ffe7;
+}
+
+.analysis-item p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.65;
+  margin:9px 0 0;
+}
+
+.analysis-note{
+  margin-top:20px;
+  padding:15px;
+  border-left:3px solid var(--green);
+  background:#c8ff000a;
+  color:#a8b9a3;
+  font-size:12px;
+  line-height:1.7;
+  border-radius:0 10px 10px 0;
+}
+
+/* 분석 영역 등장 애니메이션 */
+.analysis-panel{
+  animation:analysisPanelIn .8s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes analysisPanelIn{
+  from{
+    opacity:0;
+    transform:translateY(35px);
+    filter:blur(5px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+    filter:blur(0);
+  }
+}
+
+/* 분석 제목 순차 등장 */
+.analysis-heading .eyebrow,
+.analysis-heading h2,
+.analysis-heading p{
+  animation:analysisTextIn .65s ease both;
+}
+
+.analysis-heading h2{
+  animation-delay:.1s;
+}
+
+.analysis-heading p{
+  animation-delay:.2s;
+}
+
+@keyframes analysisTextIn{
+  from{
+    opacity:0;
+    transform:translateY(12px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* 모바일 분석 레이아웃 */
+@media(max-width:650px){
+  .analysis-grid{
+    grid-template-columns:1fr;
+  }
+
+  .analysis-score-top{
+    align-items:flex-start;
+  }
+
+  .analysis-percent{
+    font-size:23px;
+  }
+
+  .analysis-item{
+    padding:16px;
+  }
+}
+
+/* 애니메이션 최소화 설정 */
+@media(prefers-reduced-motion:reduce){
+  .analysis-panel,
+  .analysis-heading *,
+  .analysis-item,
+  .summary-chips span,
+  .analysis-fill{
+    animation:none!important;
+    opacity:1!important;
+    transform:none!important;
+    width:var(--fill,100%);
+    filter:none!important;
+  }
+}
+</style>
 
 </body>
 </html>
