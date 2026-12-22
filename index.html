@@ -741,19 +741,19 @@
       </div>
       <div class="grip-guide">
         <article class="grip-card" onclick="toggleGrip(this)">
-          <div class="grip-icon">🖐️</div>
+          <div class="grip-icon">🫱</div>
           <h3>팜 그립</h3>
           <p>손바닥과 손가락을 마우스에 넓게 붙이는 방식</p>
           <p class="grip-extra">손 전체가 마우스를 감싸 안정감이 좋고 장시간 사용에 편안할 수 있어요. 손바닥을 잘 받쳐주는 등 높이가 있는 마우스가 잘 맞는 편입니다. 단, 손가락만으로 빠르게 움직이는 조작은 상대적으로 불리할 수 있어요.</p>
         </article>
         <article class="grip-card" onclick="toggleGrip(this)">
-          <div class="grip-icon">🤏</div>
+          <div class="grip-icon">🫳</div>
           <h3>클로 그립</h3>
           <p>손바닥 뒤쪽은 닿고 손가락은 구부려 잡는 방식</p>
           <p class="grip-extra">손바닥 뒤쪽으로 지지하면서 손가락을 세워 빠른 클릭과 미세 조작을 하기 좋아요. 중간 정도 길이와 적당한 등 높이의 마우스를 선호하는 경우가 많습니다. 처음에는 손가락에 힘이 들어갈 수 있어요.</p>
         </article>
         <article class="grip-card" onclick="toggleGrip(this)">
-          <div class="grip-icon">👆</div>
+          <div class="grip-icon">✌️</div>
           <h3>핑거팁 그립</h3>
           <p>손바닥을 거의 대지 않고 손끝으로 조작하는 방식</p>
           <p class="grip-extra">손끝으로 마우스를 움직여 작은 움직임을 빠르게 만들기 좋고 손목을 덜 고정하는 편이에요. 작고 가벼운 마우스가 잘 맞을 수 있습니다. 손바닥 지지가 적어 장시간 사용 시 피로감을 느낄 수 있어요.</p>
@@ -773,10 +773,10 @@
 
     const mice = [
       { name: "에어로 라이트 X", type: "초경량 무선", weight: 54, size: "작은 손~보통 손", price: 79000, grip: ["claw", "fingertip"], purpose: ["fps", "all"], mass: "light", desc: "가벼운 무게와 민첩한 움직임을 중시하는 사용자에게 어울리는 밸런스형 예시 모델입니다." },
-      { name: "밸런스 프로 무선", type: "올라운드 무선", weight: 68, size: "보통 손", price: 99000, grip: ["palm", "claw"], purpose: ["all", "fps"], mass: "balanced", desc: "게임과 일상 작업을 모두 고려한 균형형 예시 모델입니다." },
-      { name: "컴포트 쉘 2", type: "인체공학 유선", weight: 92, size: "보통 손~큰 손", price: 49000, grip: ["palm"], purpose: ["work", "all"], mass: "heavy", desc: "손바닥을 안정적으로 받쳐주는 편안함 중심의 예시 모델입니다." },
-      { name: "미니 플렉스", type: "컴팩트 무선", weight: 59, size: "작은 손", price: 59000, grip: ["fingertip", "claw"], purpose: ["fps", "all"], mass: "light", desc: "작은 크기와 가벼운 움직임을 원하는 사용자에게 어울리는 예시 모델입니다." },
-      { name: "스테디 맥스", type: "풀사이즈 무선", weight: 88, size: "큰 손", price: 119000, grip: ["palm"], purpose: ["work", "all"], mass: "heavy", desc: "손바닥 지지와 안정적인 사용감을 중시하는 예시 모델입니다." }
+      { name: "밸런스 프로 무선", type: "올라운드 무선", weight: 68, size: "보통 손", price: 99000, grip: ["palm", "claw"], purpose: ["all", "fps"], mass: "balanced", desc: "게임과 일상 작업을 모두 고려한 균형형 예시 모델." },
+      { name: "컴포트 쉘 2", type: "인체공학 유선", weight: 92, size: "보통 손~큰 손", price: 49000, grip: ["palm"], purpose: ["work", "all"], mass: "heavy", desc: "손바닥을 안정적으로 받쳐주는 편안함 중심의 예시 모델." },
+      { name: "미니 플렉스", type: "컴팩트 무선", weight: 59, size: "작은 손", price: 59000, grip: ["fingertip", "claw"], purpose: ["fps", "all"], mass: "light", desc: "작은 크기와 가벼운 움직임을 원하는 사용자에게 어울리는 예시 모델." },
+      { name: "스테디 맥스", type: "풀사이즈 무선", weight: 88, size: "큰 손", price: 119000, grip: ["palm"], purpose: ["work", "all"], mass: "heavy", desc: "손바닥 지지와 안정적인 사용감을 중시하는 예시 모델." }
     ];
 
     let currentStep = 0;
@@ -814,7 +814,7 @@
       document.getElementById("progressBar").style.width = `${((currentStep + 1) / 6) * 100}%`;
       document.querySelectorAll(".step").forEach((s, i) => s.classList.toggle("active", i === currentStep));
       document.getElementById("prevBtn").disabled = currentStep === 0;
-      document.getElementById("nextBtn").textContent = currentStep === 5 ? "내 마우스 추천받기 ✨" : "다음 단계 →";
+      document.getElementById("nextBtn").textContent = currentStep === 5 ? "내 마우스 추천받기 " : "다음 단계 →";
       document.getElementById("nextBtn").disabled = !isStepValid();
     }
 
@@ -932,12 +932,12 @@
       const priceOK = m.price <= budget;
 
       const items = [
-        ["그립 방식", gripOK, gripOK ? `${gripNames[answers.grip]}에 맞는 그립 지원 범주에 포함돼요.` : `선택한 ${gripNames[answers.grip]}과 제품의 기본 설계가 완전히 일치하지는 않아요. 실제 잡는 느낌을 확인해 보세요.`],
-        ["손 길이", lengthOK, `${len}cm 기준 ${sizeLength}로 분류했어요. 추천 제품의 크기 범주는 '${m.size}'입니다.`],
-        ["손 너비", widthOK, `${wid}cm 기준 ${sizeWidth}로 분류했어요. 손 너비는 이번 추천 점수에도 반영했어요.`],
-        ["사용 목적", purposeOK, purposeOK ? `${purposeNames[answers.purpose]} 용도와 제품의 추천 목적이 겹쳐요.` : `선택한 ${purposeNames[answers.purpose]} 목적과 제품의 주요 용도가 다를 수 있어요.`],
-        ["무게 선호", weightOK, weightOK ? `${weightNames[answers.weight]} 선호와 제품 무게 ${m.weight}g의 분류가 일치해요.` : `선호한 '${weightNames[answers.weight]}'와 제품의 무게 분류가 달라요.`],
-        ["예산", priceOK, priceOK ? `제품 예시 가격 ${m.price.toLocaleString("ko-KR")}원이 선택 예산 안에 있어요.` : `제품 예시 가격 ${m.price.toLocaleString("ko-KR")}원이 선택한 예산 범위를 넘어가요.`]
+        ["그립 방식", gripOK, gripOK ? `${gripNames[answers.grip]}에 맞는 그립 지원 범주에 포함.` : `선택한 ${gripNames[answers.grip]}과 제품의 기본 설계가 완전히 일치하지는 않아요. 실제 잡는 느낌을 확인해 보세요.`],
+        ["손 길이", lengthOK, `${len}cm 기준 ${sizeLength}로 분류. 추천 제품의 크기 범주는 '${m.size}'입니다.`],
+        ["손 너비", widthOK, `${wid}cm 기준 ${sizeWidth}로 분류. 손 너비는 이번 추천 점수에도 반영.`],
+        ["사용 목적", purposeOK, purposeOK ? `${purposeNames[answers.purpose]} 용도와 제품의 추천 목적이 겹침.` : `선택한 ${purposeNames[answers.purpose]} 목적과 제품의 주요 용도가 다를 수 있음.`],
+        ["무게 선호", weightOK, weightOK ? `${weightNames[answers.weight]} 선호와 제품 무게 ${m.weight}g의 분류가 일치.` : `선호한 '${weightNames[answers.weight]}'와 제품의 무게 분류가 다름.`],
+        ["예산", priceOK, priceOK ? `제품 예시 가격 ${m.price.toLocaleString("ko-KR")}원이 선택 예산 안에 있음.` : `제품 예시 가격 ${m.price.toLocaleString("ko-KR")}원이 선택한 예산 범위를 넘어감.`]
       ];
 
       document.getElementById("analysisGrid").innerHTML = items.map(([label, ok, desc], i) => `
@@ -961,7 +961,7 @@
       answers = { grip: "", purpose: "", weight: "" };
       document.getElementById("recommendForm").reset();
       document.querySelectorAll(".choice").forEach((x) => x.classList.remove("selected"));
-      document.getElementById("gripDetail").textContent = "그립 카드를 선택하면 자세한 설명이 여기에 표시됩니다.";
+      document.getElementById("gripDetail").textContent = "그립 카드를 선택하면 자세한 설명이 여기에 표시.";
       document.getElementById("results").classList.remove("show");
       updateProgress();
       document.getElementById("finder").scrollIntoView({ behavior: "smooth" });
